@@ -1,8 +1,10 @@
 package ru.shift.android_intensive_sample.history
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,11 +14,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.data.getLoanHistoryItems
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatBorrowerName
 import ru.shift.android_intensive_sample.formatLoanStatus
@@ -24,14 +32,32 @@ import ru.shift.android_intensive_sample.formatLoanStatus
 
 @Composable
 fun LoanHistoryScreen(modifier: Modifier) {
+    var state by remember {
+        mutableStateOf(
+            LoanHistoryState(
+                loans = getLoanHistoryItems(),
+                searchState = SearchState.Found(
+                    query = "",
+                    loans = getLoanHistoryItems()
+                )
+            )
+        )
+    }
+
     Column(
         modifier = modifier.fillMaxSize()
     ) {
         Title()
 
-        Search()
+        Search(
+            text = state.searchState.query,
+            onValueChange = { state = findLoans(it, state) }
+        )
 
-        LoanHistoryList()
+        when (val searchState = state.searchState) {
+            is SearchState.Found -> LoanHistoryList(searchState.loans)
+            is SearchState.NotFound -> NotFoundText()
+        }
     }
 }
 
@@ -63,7 +89,7 @@ private fun Search(
 
 @Composable
 private fun LoanHistoryList(loanHistoryItems: List<LoanHistoryItem> = emptyList()) {
-    LazyColumn {
+    LazyColumn(modifier = Modifier.fillMaxHeight()) {
         items(loanHistoryItems) { item ->
             LoanHistoryListItem(item)
         }
@@ -97,6 +123,21 @@ private fun LoanHistoryListItem(item: LoanHistoryItem) {
                 item.percent,
             ),
             style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
+
+@Composable
+private fun NotFoundText() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = stringResource(R.string.history_search_not_found),
+            style = MaterialTheme.typography.bodyLarge,
         )
     }
 }
