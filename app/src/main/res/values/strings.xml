@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">android-intensive-sample</string>
+
+    <string name="ruble">₽</string>
+    <string name="approved">Одобрена</string>
+    <string name="registered">На рассмотрении</string>
+    <string name="rejected">Отклонена</string>
+    <string name="history_name_pattern">%s %s.</string>
 </resources>
