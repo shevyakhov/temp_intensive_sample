@@ -1,6 +1,7 @@
 package ru.shift.android_intensive_sample
 
 import android.annotation.SuppressLint
+import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -8,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -20,7 +22,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -46,14 +50,14 @@ fun MainScreen() {
 				navController = navController,
 				startDestination = HistoryRoute,
 			) {
-				composable<HistoryRoute> {
+				animatedComposable<HistoryRoute> {
 					LoanHistoryScreen(
 						onItemClick = { loanId ->
 							navController.navigate(DetailsRoute(loanId))
 						}
 					)
 				}
-				composable<DetailsRoute> {
+				animatedComposable<DetailsRoute> {
 					val destination = it.toRoute<DetailsRoute>()
 
 					DetailsScreen(
@@ -63,7 +67,7 @@ fun MainScreen() {
 						}
 					)
 				}
-				composable<SettingsRoute> {
+				animatedComposable<SettingsRoute> {
 					SettingsScreen()
 				}
 			}
@@ -81,6 +85,16 @@ fun MainScreen() {
 			)
 		}
 	}
+}
+
+inline fun <reified T: Any> NavGraphBuilder.animatedComposable(noinline block: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit) {
+	composable<T>(
+		enterTransition = ENTER_TRANSITION,
+		exitTransition = EXIT_TRANSITION,
+		popEnterTransition = POP_ENTER_TRANSITION,
+		popExitTransition = POP_EXIT_TRANSITION,
+		content = block
+	)
 }
 
 @Composable
