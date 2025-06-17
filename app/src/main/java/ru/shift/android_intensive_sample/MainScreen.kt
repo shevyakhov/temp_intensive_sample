@@ -36,6 +36,8 @@ fun MainScreen() {
 				modifier = Modifier.weight(1f),
 				backStack = backStack,
 				onBack = { backStack.removeLastOrNull() },
+				transitionSpec = ENTER_TRANSITION,
+				popTransitionSpec = EXIT_TRANSITION,
 				entryProvider = entryProvider {
 					entry<HistoryRoute> {
 						LoanHistoryScreen(
