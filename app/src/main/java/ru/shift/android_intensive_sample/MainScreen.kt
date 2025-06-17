@@ -12,6 +12,8 @@ import ru.shift.android_intensive_sample.details.DetailsRoute
 import ru.shift.android_intensive_sample.details.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
 import ru.shift.android_intensive_sample.history.LoanHistoryScreen
+import ru.shift.android_intensive_sample.settings.SettingsRoute
+import ru.shift.android_intensive_sample.settings.SettingsScreen
 
 @Composable
 fun MainScreen() {
@@ -34,6 +36,10 @@ fun MainScreen() {
 						loanId = route.loanId,
 						onBackClick = { backStack.removeLastOrNull() }
 					)
+				}
+
+				entry<SettingsRoute> {
+					SettingsScreen()
 				}
 			}
 		)
