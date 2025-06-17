@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,17 +19,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun DetailsScreen(loan: Loan) {
+fun DetailsScreen(loanId: Long, onBackClick: () -> Unit){
 	Column(modifier = Modifier.fillMaxSize()) {
 
 		Row(
 			verticalAlignment = Alignment.CenterVertically,
 		) {
-			Icon(
-				modifier = Modifier.padding(start = 8.dp),
-				imageVector = Icons.AutoMirrored.Default.ArrowBack,
-				contentDescription = "",
-			)
+			IconButton(onClick = onBackClick) {
+				Icon(
+					modifier = Modifier.padding(start = 8.dp),
+					imageVector = Icons.AutoMirrored.Default.ArrowBack,
+					contentDescription = "",
+				)
+			}
+
 			Text(
 				modifier = Modifier
 					.fillMaxWidth()
@@ -38,6 +42,6 @@ fun DetailsScreen(loan: Loan) {
 			)
 		}
 
-		DetailsContent(loan = loan)
+		DetailsContent(loanId = loanId)
 	}
 }

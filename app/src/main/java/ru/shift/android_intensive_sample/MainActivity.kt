@@ -11,15 +11,14 @@ import ru.shift.android_intensive_sample.history.LoanHistoryScreen
 import ru.shift.android_intensive_sample.ui.theme.AndoridintensivesampleTheme
 
 class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            AndoridintensivesampleTheme {
-                Scaffold { innerPadding ->
-                    LoanHistoryScreen(modifier = Modifier.padding(innerPadding))
-                }
-            }
-        }
-    }
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		enableEdgeToEdge()
+		setContent {
+			AndoridintensivesampleTheme {
+				MainScreen()
+			}
+		}
+	}
 }
