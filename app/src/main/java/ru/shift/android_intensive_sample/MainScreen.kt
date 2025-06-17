@@ -1,13 +1,24 @@
 package ru.shift.android_intensive_sample
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
 import ru.shift.android_intensive_sample.details.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
@@ -20,28 +31,91 @@ fun MainScreen() {
 	val backStack = rememberNavBackStack(HistoryRoute)
 
 	Scaffold { paddingValues: PaddingValues ->
-		NavDisplay(
-			modifier = Modifier.padding(paddingValues),
-			backStack = backStack,
-			onBack = { backStack.removeLastOrNull() },
-			entryProvider = entryProvider {
-				entry<HistoryRoute> {
-					LoanHistoryScreen(
-						onItemClick = { loanId -> backStack.add(DetailsRoute(loanId)) }
-					)
-				}
+		Column(modifier = Modifier.padding(top = paddingValues.calculateTopPadding())) {
+			NavDisplay(
+				modifier = Modifier.weight(1f),
+				backStack = backStack,
+				onBack = { backStack.removeLastOrNull() },
+				entryProvider = entryProvider {
+					entry<HistoryRoute> {
+						LoanHistoryScreen(
+							onItemClick = { loanId -> backStack.add(DetailsRoute(loanId)) }
+						)
+					}
 
-				entry<DetailsRoute> { route ->
-					DetailsScreen(
-						loanId = route.loanId,
-						onBackClick = { backStack.removeLastOrNull() }
-					)
-				}
+					entry<DetailsRoute> { route ->
+						DetailsScreen(
+							loanId = route.loanId,
+							onBackClick = { backStack.removeLastOrNull() }
+						)
+					}
 
-				entry<SettingsRoute> {
-					SettingsScreen()
+					entry<SettingsRoute> {
+						SettingsScreen()
+					}
 				}
-			}
-		)
+			)
+
+			BottomNavigation(
+				navigationOptions = NavigationOption.entries,
+				selectedNavigationOption = backStack.getNavigationOption(),
+				onItemClicked = { navOption ->
+					when (navOption) {
+						NavigationOption.LOANS    -> {
+							backStack.clearToRoot()
+						}
+
+						NavigationOption.SETTINGS -> {
+							backStack.clearToRoot()
+							backStack.add(SettingsRoute)
+						}
+					}
+				}
+			)
+		}
 	}
 }
+
+private fun NavBackStack<NavKey>.clearToRoot() {
+	clear()
+	add(HistoryRoute)
+}
+
+@Composable
+private fun BottomNavigation(
+	navigationOptions: List<NavigationOption>,
+	selectedNavigationOption: NavigationOption,
+	onItemClicked: (NavigationOption) -> Unit,
+) {
+	NavigationBar {
+		for (option in navigationOptions) {
+			NavigationBarItem(
+				selected = selectedNavigationOption == option,
+				icon = { Icon(painter = option.getIcon(), contentDescription = "") },
+				label = { Text(text = option.getLabel()) },
+				onClick = { onItemClicked(option) },
+			)
+		}
+	}
+}
+
+private fun List<NavKey>.getNavigationOption(): NavigationOption =
+	when (last()) {
+		is SettingsRoute -> NavigationOption.SETTINGS
+		else             -> NavigationOption.LOANS
+	}
+
+@Composable
+private fun NavigationOption.getIcon(): Painter =
+	when (this) {
+		NavigationOption.LOANS    -> painterResource(R.drawable.ic_home)
+		NavigationOption.SETTINGS -> painterResource(R.drawable.ic_settings)
+	}
+
+@Composable
+private fun NavigationOption.getLabel(): String = stringResource(
+	when (this) {
+		NavigationOption.LOANS    -> R.string.bottom_bar_loans
+		NavigationOption.SETTINGS -> R.string.bottom_bar_settings
+	}
+)

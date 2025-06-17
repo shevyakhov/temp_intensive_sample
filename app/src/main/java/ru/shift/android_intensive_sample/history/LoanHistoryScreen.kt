@@ -70,7 +70,7 @@ private fun Title() {
     Text(
         text = stringResource(R.string.history_title),
         style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.padding(horizontal = 16.dp),
+        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp),
     )
 }
 
