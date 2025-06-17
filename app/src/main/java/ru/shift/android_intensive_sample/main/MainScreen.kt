@@ -23,6 +23,10 @@ import ru.shift.android_intensive_sample.details.DetailsRoute
 import ru.shift.android_intensive_sample.details.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
 import ru.shift.android_intensive_sample.history.LoanHistoryScreen
+import ru.shift.android_intensive_sample.main.ENTER_TRANSITION
+import ru.shift.android_intensive_sample.main.EXIT_TRANSITION
+import ru.shift.android_intensive_sample.main.NavigationOption
+import ru.shift.android_intensive_sample.main.PREDICTIVE_EXIT_TRANSITION
 import ru.shift.android_intensive_sample.settings.SettingsRoute
 import ru.shift.android_intensive_sample.settings.SettingsScreen
 

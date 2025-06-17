@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample
+package ru.shift.android_intensive_sample.main
 
 enum class NavigationOption {
 	LOANS,
