@@ -11,12 +11,19 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
+import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
+import ru.shift.android_intensive_sample.network.NetworkModule
 
 @Composable
 fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
@@ -25,6 +32,13 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 			.fillMaxSize()
 			.background(MaterialTheme.colorScheme.background)
 	) {
+		var state: DetailsScreenState by remember { mutableStateOf(DetailsScreenState.Loading) }
+
+		LaunchedEffect(Unit) {
+			val loanModel = NetworkModule.loanApi.getById(loanId)
+			val loan = NetworkModule.loanConverter.convert(loanModel)
+			state = DetailsScreenState.Content(loan = loan)
+		}
 
 		Row(
 			verticalAlignment = Alignment.CenterVertically,
@@ -46,6 +60,9 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 			)
 		}
 
-		DetailsContent(loanId = loanId)
+		when (val currentState = state) {
+			is DetailsScreenState.Loading -> FullScreenProgressIndicator()
+			is DetailsScreenState.Content -> DetailsContent(currentState.loan.id)
+		}
 	}
 }
