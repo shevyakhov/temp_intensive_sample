@@ -2,10 +2,14 @@ package ru.shift.android_intensive_sample.history
 
 import ru.shift.android_intensive_sample.data.LoanHistoryItem
 
-data class LoanHistoryState(
-    val loans: List<LoanHistoryItem>,
-    val searchState: SearchState,
-)
+sealed interface LoanHistoryState {
+
+    data object Loading : LoanHistoryState
+
+    data class Error(val message: String) : LoanHistoryState
+
+    data class Content(val loans: List<LoanHistoryItem>, val searchState: SearchState) : LoanHistoryState
+}
 
 sealed interface SearchState {
 
