@@ -11,26 +11,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.data.LoanHistoryItem
-import ru.shift.android_intensive_sample.data.LoanStatus
-import ru.shift.android_intensive_sample.data.getLoanHistoryItems
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatDate
 import ru.shift.android_intensive_sample.formatLoanStatus
-import java.time.LocalDateTime
 
 @Composable
 fun DetailsContent(
-	loanId: Long
+	loan: Loan,
 ) {
-	val loan = getLoanById(loanId)
-
 	Column {
 		DetailItem(nameResId = R.string.details_last_name, value = loan.lastName)
 		DetailItem(nameResId = R.string.details_first_name, value = loan.firstName)
 		DetailItem(nameResId = R.string.details_amount, value = formatAmountText(loan.amount))
 		DetailItem(nameResId = R.string.details_percent, value = stringResource(R.string.details_percent_pattern, loan.percent))
 		DetailItem(nameResId = R.string.details_status, value = formatLoanStatus(loan.status))
+		DetailItem(nameResId = R.string.details_phone, value = loan.phone)
+		DetailItem(nameResId = R.string.details_issue_date, value = formatDate(loan.issueDate))
+		DetailItem(nameResId = R.string.details_period, value = stringResource(R.string.details_period_pattern, loan.monthPeriod))
 	}
 }
 
@@ -44,8 +41,4 @@ private fun DetailItem(@StringRes nameResId: Int, value: String) {
 		Text(text = stringResource(nameResId), style = MaterialTheme.typography.labelLarge)
 		Text(text = value, style = MaterialTheme.typography.bodyLarge)
 	}
-}
-
-private fun getLoanById(loanId: Long): LoanHistoryItem {
-	return getLoanHistoryItems().first { it.id == loanId }
 }
