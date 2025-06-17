@@ -1,5 +1,7 @@
 package ru.shift.android_intensive_sample.history
 
+import android.content.ContentValues.TAG
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,20 +32,31 @@ import ru.shift.android_intensive_sample.data.getLoanHistoryItems
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatBorrowerName
 import ru.shift.android_intensive_sample.formatLoanStatus
-
+import ru.shift.android_intensive_sample.network.NetworkModule
 
 @Composable
 fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = Modifier) {
     var state by remember {
         mutableStateOf(
             LoanHistoryState(
-                loans = getLoanHistoryItems(),
+                loans = emptyList(),
                 searchState = SearchState.Found(
                     query = "",
                     loans = getLoanHistoryItems()
                 )
             )
         )
+    }
+
+    // Действие при запуске экрана
+    LaunchedEffect(Unit) {
+        try {
+            val loanHistoryItemModels = NetworkModule.loanHistoryApi.getAll()
+            val loanHistoryItems = loanHistoryItemModels.map(NetworkModule.loanHistoryItemConverter::convert)
+            state = state.copy(loans = loanHistoryItems)
+        } catch (e: Exception) {
+            Log.e(TAG, "LoanHistoryScreen: ", e)
+        }
     }
 
     Column(
