@@ -1,5 +1,7 @@
 package ru.shift.android_intensive_sample.history
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,10 +30,10 @@ import ru.shift.android_intensive_sample.data.getLoanHistoryItems
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatBorrowerName
 import ru.shift.android_intensive_sample.formatLoanStatus
-
+import ru.shift.android_intensive_sample.ui.theme.AndoridintensivesampleTheme
 
 @Composable
-fun LoanHistoryScreen(modifier: Modifier) {
+fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = Modifier) {
     var state by remember {
         mutableStateOf(
             LoanHistoryState(
@@ -45,7 +47,9 @@ fun LoanHistoryScreen(modifier: Modifier) {
     }
 
     Column(
-        modifier = modifier.fillMaxSize()
+	    modifier = modifier
+			.fillMaxSize()
+			.background(MaterialTheme.colorScheme.background)
     ) {
         Title()
 
@@ -55,7 +59,7 @@ fun LoanHistoryScreen(modifier: Modifier) {
         )
 
         when (val searchState = state.searchState) {
-            is SearchState.Found -> LoanHistoryList(searchState.loans)
+            is SearchState.Found -> LoanHistoryList(onItemClick = onItemClick, loanHistoryItems = searchState.loans)
             is SearchState.NotFound -> NotFoundText()
         }
     }
@@ -88,20 +92,21 @@ private fun Search(
 }
 
 @Composable
-private fun LoanHistoryList(loanHistoryItems: List<LoanHistoryItem> = emptyList()) {
+private fun LoanHistoryList(onItemClick: (loanId: Long) -> Unit, loanHistoryItems: List<LoanHistoryItem> = emptyList()) {
     LazyColumn(modifier = Modifier.fillMaxHeight()) {
         items(loanHistoryItems) { item ->
-            LoanHistoryListItem(item)
+            LoanHistoryListItem(item = item, onClick = onItemClick)
         }
     }
 }
 
 @Composable
-private fun LoanHistoryListItem(item: LoanHistoryItem) {
+private fun LoanHistoryListItem(item: LoanHistoryItem, onClick: (loanId: Long) -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp, horizontal = 16.dp)
+            .clickable { onClick(item.id) }
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
