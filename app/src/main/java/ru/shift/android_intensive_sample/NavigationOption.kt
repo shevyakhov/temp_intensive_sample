@@ -1,0 +1,10 @@
+package ru.shift.android_intensive_sample
+
+import ru.shift.android_intensive_sample.history.HistoryRoute
+import ru.shift.android_intensive_sample.settings.SettingsRoute
+import kotlin.reflect.KClass
+
+enum class NavigationOption(val route: KClass<*>) {
+	LOANS(HistoryRoute::class),
+	SETTINGS(SettingsRoute::class),
+}
