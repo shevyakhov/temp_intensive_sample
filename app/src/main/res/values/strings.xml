@@ -24,4 +24,8 @@
     <string name="details_issue_date">Дата</string>
     <string name="details_period">Период</string>
     <string name="details_period_pattern">%d мес.</string>
+
+    <!--	Settings Screen -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_text">Скоро тут будут крутые настройки</string>
 </resources>
