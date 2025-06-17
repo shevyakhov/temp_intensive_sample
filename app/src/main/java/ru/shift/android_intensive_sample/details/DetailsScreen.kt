@@ -16,11 +16,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.network.NetworkModule
 import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
@@ -28,11 +30,15 @@ import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
 @Composable
 fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 	var state: DetailsScreenState by remember { mutableStateOf(DetailsScreenState.Loading) }
+	val coroutineScope = rememberCoroutineScope()
 
 	LaunchedEffect(Unit) {
-		val loanModel = NetworkModule.loanApi.getById(loanId)
-		val loan = NetworkModule.loanConverter.convert(loanModel)
-		state = DetailsScreenState.Content(loan = loan)
+		try {
+			val loan = getLoanById(loanId)
+			state = DetailsScreenState.Content(loan = loan)
+		} catch (e: Exception) {
+			state = DetailsScreenState.Error(message = e.message.orEmpty())
+		}
 	}
 
 	Column(modifier = Modifier.fillMaxSize()) {
@@ -60,6 +66,25 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 		when (val currentState = state) {
 			DetailsScreenState.Loading    -> FullScreenProgressIndicator()
 			is DetailsScreenState.Content -> DetailsContent(currentState.loan)
+			is DetailsScreenState.Error   -> DetailsError(
+				message = currentState.message,
+				onRetry = {
+					state = DetailsScreenState.Loading
+					coroutineScope.launch {
+						try {
+							val loan = getLoanById(loanId)
+							state = DetailsScreenState.Content(loan = loan)
+						} catch (e: Exception) {
+							state = DetailsScreenState.Error(message = e.message.orEmpty())
+						}
+					}
+				}
+			)
 		}
 	}
+}
+
+private suspend fun getLoanById(loanId: Long): Loan {
+	val loanModel = NetworkModule.loanApi.getById(loanId)
+	return NetworkModule.loanConverter.convert(loanModel)
 }
