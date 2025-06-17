@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample
+package ru.shift.android_intensive_sample.main
 
 import ru.shift.android_intensive_sample.history.HistoryRoute
 import ru.shift.android_intensive_sample.settings.SettingsRoute

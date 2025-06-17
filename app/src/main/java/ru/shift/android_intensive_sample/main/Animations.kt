@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample
+package ru.shift.android_intensive_sample.main
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
