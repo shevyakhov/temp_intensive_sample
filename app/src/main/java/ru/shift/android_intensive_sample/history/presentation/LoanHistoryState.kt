@@ -4,6 +4,8 @@ import ru.shift.android_intensive_sample.data.LoanHistoryItem
 
 sealed interface LoanHistoryState {
 
+	data object Initial : LoanHistoryState
+
 	data object Loading : LoanHistoryState
 
 	data class Error(val message: String) : LoanHistoryState

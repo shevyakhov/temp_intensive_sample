@@ -14,13 +14,13 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -33,6 +33,9 @@ import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
 import ru.shift.android_intensive_sample.details.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
+import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
+import ru.shift.android_intensive_sample.history.di.LoanHistoryViewModelFactory
+import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
 import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 import ru.shift.android_intensive_sample.settings.SettingsRoute
 import ru.shift.android_intensive_sample.settings.SettingsScreen
@@ -61,7 +64,12 @@ fun MainScreen() {
 				startDestination = HistoryRoute,
 			) {
 				animatedComposable<HistoryRoute> {
+					val loanHistoryViewModel: LoanHistoryViewModel = viewModel(
+						factory = LoanHistoryViewModelFactory(LoanHistoryProvider.getLoanHistoryUseCase, LoanHistoryProvider.loanHistoryItemConverter)
+					)
+
 					LoanHistoryScreen(
+						loanHistoryViewModel = loanHistoryViewModel,
 						onItemClick = { loanId ->
 							navController.navigate(DetailsRoute(loanId))
 						}
