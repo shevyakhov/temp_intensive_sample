@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -22,6 +23,9 @@ import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
 import ru.shift.android_intensive_sample.details.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
+import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
+import ru.shift.android_intensive_sample.history.di.LoanHistoryViewModelFactory
+import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
 import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 import ru.shift.android_intensive_sample.main.ENTER_TRANSITION
 import ru.shift.android_intensive_sample.main.EXIT_TRANSITION
@@ -45,7 +49,12 @@ fun MainScreen() {
 				predictivePopTransitionSpec = PREDICTIVE_EXIT_TRANSITION,
 				entryProvider = entryProvider {
 					entry<HistoryRoute> {
+						val loanHistoryViewModel: LoanHistoryViewModel = viewModel(
+							factory = LoanHistoryViewModelFactory(LoanHistoryProvider.getLoanHistoryUseCase, LoanHistoryProvider.loanHistoryItemConverter)
+						)
+
 						LoanHistoryScreen(
+							loanHistoryViewModel,
 							onItemClick = { loanId -> backStack.add(DetailsRoute(loanId)) }
 						)
 					}
