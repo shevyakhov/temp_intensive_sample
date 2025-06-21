@@ -8,11 +8,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import ru.shift.android_intensive_sample.details.LoanApi
 import ru.shift.android_intensive_sample.details.LoanConverter
-import ru.shift.android_intensive_sample.history.data.LoanHistoryApi
-import ru.shift.android_intensive_sample.history.data.repository.LoanHistoryRepositoryImpl
-import ru.shift.android_intensive_sample.history.domain.repository.LoanHistoryRepository
-import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
-import ru.shift.android_intensive_sample.history.presentation.LoanHistoryItemConverter
 import java.util.concurrent.TimeUnit
 
 private const val BASE_URL = "https://backend.shift-intensive.yc.ftc.ru/api/android/"
@@ -35,16 +30,11 @@ object NetworkModule {
 		.writeTimeout(WRITE_TIMEOUT, TimeUnit.SECONDS)
 		.build()
 
-	private val retrofit = Retrofit.Builder()
+	val retrofit = Retrofit.Builder()
 		.client(okHttpClient)
 		.baseUrl(BASE_URL)
 		.addConverterFactory(converterFactory)
 		.build()
-
-	private val loanHistoryApi: LoanHistoryApi = retrofit.create(LoanHistoryApi::class.java)
-	val loanHistoryItemConverter: LoanHistoryItemConverter = LoanHistoryItemConverter()
-	private val loanHistoryRepository: LoanHistoryRepository = LoanHistoryRepositoryImpl(loanHistoryApi)
-	val getLoanHistoryUseCase: GetLoanHistoryUseCase = GetLoanHistoryUseCase(loanHistoryRepository)
 
 	val loanApi: LoanApi = retrofit.create(LoanApi::class.java)
 	val loanConverter: LoanConverter = LoanConverter()

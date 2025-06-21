@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
 import ru.shift.android_intensive_sample.history.domain.usecase.findLoans
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryState
 import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
-import ru.shift.android_intensive_sample.network.NetworkModule
 
 @Composable
 fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = Modifier) {
@@ -93,6 +93,6 @@ private fun Title() {
 }
 
 private suspend fun getLoanHistoryItems(): List<LoanHistoryItem> {
-	val loanHistoryItemModels = NetworkModule.getLoanHistoryUseCase()
-	return loanHistoryItemModels.map(NetworkModule.loanHistoryItemConverter::convert)
+	val loanHistoryItemModels = LoanHistoryProvider.getLoanHistoryUseCase()
+	return loanHistoryItemModels.map(LoanHistoryProvider.loanHistoryItemConverter::convert)
 }
