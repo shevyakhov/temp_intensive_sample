@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history
+package ru.shift.android_intensive_sample.history.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.domain.usecase.findLoans
+import ru.shift.android_intensive_sample.history.presentation.LoanHistoryState
 import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
 import ru.shift.android_intensive_sample.network.NetworkModule
 
@@ -50,7 +52,7 @@ fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = 
 
 		when (val currentState = state) {
 
-			LoanHistoryState.Loading -> FullScreenProgressIndicator()
+			LoanHistoryState.Loading    -> FullScreenProgressIndicator()
 
 			is LoanHistoryState.Content -> LoanHistoryContent(
 				state = currentState,
@@ -60,7 +62,7 @@ fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = 
 				}
 			)
 
-			is LoanHistoryState.Error -> LoanHistoryError(
+			is LoanHistoryState.Error   -> LoanHistoryError(
 				message = currentState.message,
 				onRetry = {
 					coroutineScope.launch {

@@ -1,6 +1,7 @@
-package ru.shift.android_intensive_sample.history
+package ru.shift.android_intensive_sample.history.domain.usecase
 
 import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.presentation.SearchState
 
 fun findLoans(query: String, loans: List<LoanHistoryItem>): SearchState {
 	val foundLoans = loans.filter {

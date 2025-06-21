@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history
+package ru.shift.android_intensive_sample.history.domain.entity
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

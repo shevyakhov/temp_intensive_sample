@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history
+package ru.shift.android_intensive_sample.history.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +24,8 @@ import ru.shift.android_intensive_sample.data.LoanHistoryItem
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatBorrowerName
 import ru.shift.android_intensive_sample.formatLoanStatus
+import ru.shift.android_intensive_sample.history.presentation.LoanHistoryState
+import ru.shift.android_intensive_sample.history.presentation.SearchState
 
 @Composable
 fun LoanHistoryContent(state: LoanHistoryState.Content, onItemClick: (loanId: Long) -> Unit, onSearchValueChange: (String) -> Unit) {
@@ -33,7 +35,7 @@ fun LoanHistoryContent(state: LoanHistoryState.Content, onItemClick: (loanId: Lo
 	)
 
 	when (val searchState = state.searchState) {
-		is SearchState.Found -> LoanHistoryList(onItemClick = onItemClick, loanHistoryItems = searchState.loans)
+		is SearchState.Found    -> LoanHistoryList(onItemClick = onItemClick, loanHistoryItems = searchState.loans)
 		is SearchState.NotFound -> NotFoundText()
 	}
 }
