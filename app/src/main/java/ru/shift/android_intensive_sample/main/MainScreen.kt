@@ -33,7 +33,7 @@ import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
 import ru.shift.android_intensive_sample.details.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
-import ru.shift.android_intensive_sample.history.LoanHistoryScreen
+import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 import ru.shift.android_intensive_sample.settings.SettingsRoute
 import ru.shift.android_intensive_sample.settings.SettingsScreen
 

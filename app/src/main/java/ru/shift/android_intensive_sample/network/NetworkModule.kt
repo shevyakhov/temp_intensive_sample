@@ -8,8 +8,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import ru.shift.android_intensive_sample.details.LoanApi
 import ru.shift.android_intensive_sample.details.LoanConverter
-import ru.shift.android_intensive_sample.history.LoanHistoryApi
-import ru.shift.android_intensive_sample.history.LoanHistoryItemConverter
+import ru.shift.android_intensive_sample.history.data.LoanHistoryApi
+import ru.shift.android_intensive_sample.history.presentation.LoanHistoryItemConverter
 import ru.shift.android_intensive_sample.setSslSocketFactory
 import java.util.concurrent.TimeUnit
 

@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history
+package ru.shift.android_intensive_sample.history.ui
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
