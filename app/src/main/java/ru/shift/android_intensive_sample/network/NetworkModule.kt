@@ -6,7 +6,6 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import retrofit2.create
 import ru.shift.android_intensive_sample.details.LoanApi
 import ru.shift.android_intensive_sample.details.LoanConverter
 import ru.shift.android_intensive_sample.history.LoanHistoryApi

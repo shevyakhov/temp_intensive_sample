@@ -24,8 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.network.NetworkModule
 import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
+import ru.shift.android_intensive_sample.network.NetworkModule
 
 @Composable
 fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
@@ -64,9 +64,9 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 		}
 
 		when (val currentState = state) {
-			DetailsScreenState.Loading    -> FullScreenProgressIndicator()
+			DetailsScreenState.Loading -> FullScreenProgressIndicator()
 			is DetailsScreenState.Content -> DetailsContent(currentState.loan)
-			is DetailsScreenState.Error   -> DetailsError(
+			is DetailsScreenState.Error -> DetailsError(
 				message = currentState.message,
 				onRetry = {
 					state = DetailsScreenState.Loading
