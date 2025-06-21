@@ -41,53 +41,53 @@ fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = 
 		}
 	}
 
-    Column(
-	    modifier = modifier
+	Column(
+		modifier = modifier
 			.fillMaxSize()
 			.background(MaterialTheme.colorScheme.background)
-    ) {
-        Title()
+	) {
+		Title()
 
-	    when (val currentState = state) {
+		when (val currentState = state) {
 
-		    LoanHistoryState.Loading -> FullScreenProgressIndicator()
+			LoanHistoryState.Loading -> FullScreenProgressIndicator()
 
-		    is LoanHistoryState.Content -> LoanHistoryContent(
-			    state = currentState,
-			    onItemClick = onItemClick,
-			    onSearchValueChange = { newQuery ->
-				    state = currentState.copy(searchState = findLoans(newQuery, currentState.loans))
-			    }
-		    )
+			is LoanHistoryState.Content -> LoanHistoryContent(
+				state = currentState,
+				onItemClick = onItemClick,
+				onSearchValueChange = { newQuery ->
+					state = currentState.copy(searchState = findLoans(newQuery, currentState.loans))
+				}
+			)
 
-		    is LoanHistoryState.Error -> LoanHistoryError(
-			    message = currentState.message,
-			    onRetry = {
-				    coroutineScope.launch {
-					    state = LoanHistoryState.Loading
-					    try {
-						    val loanHistoryItems = getLoanHistoryItems()
-						    state = LoanHistoryState.Content(
-							    loans = loanHistoryItems,
-							    searchState = findLoans(query = "", loanHistoryItems)
-						    )
-					    } catch (e: Exception) {
-						    state = LoanHistoryState.Error(message = e.message.orEmpty())
-					    }
-				    }
-			    }
-		    )
-	    }
-    }
+			is LoanHistoryState.Error -> LoanHistoryError(
+				message = currentState.message,
+				onRetry = {
+					coroutineScope.launch {
+						state = LoanHistoryState.Loading
+						try {
+							val loanHistoryItems = getLoanHistoryItems()
+							state = LoanHistoryState.Content(
+								loans = loanHistoryItems,
+								searchState = findLoans(query = "", loanHistoryItems)
+							)
+						} catch (e: Exception) {
+							state = LoanHistoryState.Error(message = e.message.orEmpty())
+						}
+					}
+				}
+			)
+		}
+	}
 }
 
 @Composable
 private fun Title() {
-    Text(
-        text = stringResource(R.string.history_title),
-        style = MaterialTheme.typography.titleLarge,
-        modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp),
-    )
+	Text(
+		text = stringResource(R.string.history_title),
+		style = MaterialTheme.typography.titleLarge,
+		modifier = Modifier.padding(top = 16.dp, start = 16.dp, end = 16.dp),
+	)
 }
 
 private suspend fun getLoanHistoryItems(): List<LoanHistoryItem> {

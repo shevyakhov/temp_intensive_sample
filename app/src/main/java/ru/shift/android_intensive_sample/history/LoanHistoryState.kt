@@ -4,21 +4,21 @@ import ru.shift.android_intensive_sample.data.LoanHistoryItem
 
 sealed interface LoanHistoryState {
 
-    data object Loading : LoanHistoryState
+	data object Loading : LoanHistoryState
 
-    data class Error(val message: String) : LoanHistoryState
+	data class Error(val message: String) : LoanHistoryState
 
-    data class Content(val loans: List<LoanHistoryItem>, val searchState: SearchState) : LoanHistoryState
+	data class Content(val loans: List<LoanHistoryItem>, val searchState: SearchState) : LoanHistoryState
 }
 
 sealed interface SearchState {
 
-    val query: String
+	val query: String
 
-    data class Found(
-        override val query: String,
-        val loans: List<LoanHistoryItem>,
-    ) : SearchState
+	data class Found(
+		override val query: String,
+		val loans: List<LoanHistoryItem>,
+	) : SearchState
 
-    data class NotFound(override val query: String) : SearchState
+	data class NotFound(override val query: String) : SearchState
 }

@@ -10,6 +10,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 object LocalDateTimeSerializer : KSerializer<LocalDateTime> {
+
 	private val formatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME
 
 	override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor(

@@ -29,23 +29,23 @@ import ru.shift.android_intensive_sample.network.NetworkModule
 
 @Composable
 fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
+	var state: DetailsScreenState by remember { mutableStateOf(DetailsScreenState.Loading) }
+	val coroutineScope = rememberCoroutineScope()
+
+	LaunchedEffect(Unit) {
+		try {
+			val loan = getLoanById(loanId)
+			state = DetailsScreenState.Content(loan = loan)
+		} catch (e: Exception) {
+			state = DetailsScreenState.Error(message = e.message.orEmpty())
+		}
+	}
+
 	Column(
 		modifier = Modifier
 			.fillMaxSize()
 			.background(MaterialTheme.colorScheme.background)
 	) {
-		var state: DetailsScreenState by remember { mutableStateOf(DetailsScreenState.Loading) }
-		val coroutineScope = rememberCoroutineScope()
-
-		LaunchedEffect(Unit) {
-			try {
-				val loan = getLoanById(loanId)
-				state = DetailsScreenState.Content(loan = loan)
-			} catch (e: Exception) {
-				state = DetailsScreenState.Error(message = e.message.orEmpty())
-			}
-		}
-
 		Row(
 			verticalAlignment = Alignment.CenterVertically,
 		) {
@@ -67,9 +67,9 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 		}
 
 		when (val currentState = state) {
-			is DetailsScreenState.Loading -> FullScreenProgressIndicator()
+			DetailsScreenState.Loading -> FullScreenProgressIndicator()
 			is DetailsScreenState.Content -> DetailsContent(currentState.loan.id)
-			is DetailsScreenState.Error   -> DetailsError(
+			is DetailsScreenState.Error -> DetailsError(
 				message = currentState.message,
 				onRetry = {
 					state = DetailsScreenState.Loading
