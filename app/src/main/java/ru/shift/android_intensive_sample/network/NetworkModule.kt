@@ -8,11 +8,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import ru.shift.android_intensive_sample.details.LoanApi
 import ru.shift.android_intensive_sample.details.LoanConverter
-import ru.shift.android_intensive_sample.history.data.LoanHistoryApi
-import ru.shift.android_intensive_sample.history.data.repository.LoanHistoryRepositoryImpl
-import ru.shift.android_intensive_sample.history.domain.repository.LoanHistoryRepository
-import ru.shift.android_intensive_sample.history.domain.usecase.LoanHistoryUseCase
-import ru.shift.android_intensive_sample.history.presentation.LoanHistoryItemConverter
 import ru.shift.android_intensive_sample.setSslSocketFactory
 import java.util.concurrent.TimeUnit
 
@@ -37,16 +32,11 @@ object NetworkModule {
 		.setSslSocketFactory()
 		.build()
 
-	private val retrofit = Retrofit.Builder()
+	val retrofit: Retrofit = Retrofit.Builder()
 		.client(okHttpClient)
 		.baseUrl(BASE_URL)
 		.addConverterFactory(converterFactory)
 		.build()
-
-	private val loanHistoryApi: LoanHistoryApi = retrofit.create(LoanHistoryApi::class.java)
-	val loanHistoryItemConverter: LoanHistoryItemConverter = LoanHistoryItemConverter()
-	private val loanHistoryRepository: LoanHistoryRepository = LoanHistoryRepositoryImpl(loanHistoryApi)
-	val loanHistoryUseCase: LoanHistoryUseCase = LoanHistoryUseCase(loanHistoryRepository)
 
 	val loanApi: LoanApi = retrofit.create(LoanApi::class.java)
 	val loanConverter: LoanConverter = LoanConverter()
