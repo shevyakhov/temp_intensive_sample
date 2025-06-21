@@ -52,7 +52,7 @@ fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = 
 
 		when (val currentState = state) {
 
-			LoanHistoryState.Loading    -> FullScreenProgressIndicator()
+			LoanHistoryState.Loading -> FullScreenProgressIndicator()
 
 			is LoanHistoryState.Content -> LoanHistoryContent(
 				state = currentState,
@@ -62,7 +62,7 @@ fun LoanHistoryScreen(onItemClick: (loanId: Long) -> Unit, modifier: Modifier = 
 				}
 			)
 
-			is LoanHistoryState.Error   -> LoanHistoryError(
+			is LoanHistoryState.Error -> LoanHistoryError(
 				message = currentState.message,
 				onRetry = {
 					coroutineScope.launch {
@@ -93,6 +93,6 @@ private fun Title() {
 }
 
 private suspend fun getLoanHistoryItems(): List<LoanHistoryItem> {
-	val loanHistoryItemModels = NetworkModule.loanHistoryApi.getAll()
+	val loanHistoryItemModels = NetworkModule.getLoanHistoryUseCase()
 	return loanHistoryItemModels.map(NetworkModule.loanHistoryItemConverter::convert)
 }

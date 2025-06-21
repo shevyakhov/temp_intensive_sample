@@ -9,6 +9,9 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import ru.shift.android_intensive_sample.details.LoanApi
 import ru.shift.android_intensive_sample.details.LoanConverter
 import ru.shift.android_intensive_sample.history.data.LoanHistoryApi
+import ru.shift.android_intensive_sample.history.data.repository.LoanHistoryRepositoryImpl
+import ru.shift.android_intensive_sample.history.domain.repository.LoanHistoryRepository
+import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryItemConverter
 import java.util.concurrent.TimeUnit
 
@@ -38,8 +41,10 @@ object NetworkModule {
 		.addConverterFactory(converterFactory)
 		.build()
 
-	val loanHistoryApi: LoanHistoryApi = retrofit.create(LoanHistoryApi::class.java)
+	private val loanHistoryApi: LoanHistoryApi = retrofit.create(LoanHistoryApi::class.java)
 	val loanHistoryItemConverter: LoanHistoryItemConverter = LoanHistoryItemConverter()
+	private val loanHistoryRepository: LoanHistoryRepository = LoanHistoryRepositoryImpl(loanHistoryApi)
+	val getLoanHistoryUseCase: GetLoanHistoryUseCase = GetLoanHistoryUseCase(loanHistoryRepository)
 
 	val loanApi: LoanApi = retrofit.create(LoanApi::class.java)
 	val loanConverter: LoanConverter = LoanConverter()
