@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details
+package ru.shift.android_intensive_sample.details.data
 
 import retrofit2.http.GET
 import retrofit2.http.Path

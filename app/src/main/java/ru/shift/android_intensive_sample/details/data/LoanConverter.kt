@@ -1,4 +1,6 @@
-package ru.shift.android_intensive_sample.details
+package ru.shift.android_intensive_sample.details.data
+
+import ru.shift.android_intensive_sample.details.domain.Loan
 
 class LoanConverter {
 

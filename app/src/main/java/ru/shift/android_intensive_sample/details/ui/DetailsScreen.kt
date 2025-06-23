@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details
+package ru.shift.android_intensive_sample.details.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import ru.shift.andorid_intensive_sample.R
+import ru.shift.android_intensive_sample.details.domain.Loan
+import ru.shift.android_intensive_sample.details.presentation.DetailsScreenState
 import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
 import ru.shift.android_intensive_sample.network.NetworkModule
 

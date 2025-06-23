@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details
+package ru.shift.android_intensive_sample.details.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
