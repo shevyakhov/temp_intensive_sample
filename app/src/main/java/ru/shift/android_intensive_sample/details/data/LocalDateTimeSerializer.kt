@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details
+package ru.shift.android_intensive_sample.details.data
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind

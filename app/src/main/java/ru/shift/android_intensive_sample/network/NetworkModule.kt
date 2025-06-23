@@ -6,8 +6,8 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import ru.shift.android_intensive_sample.details.LoanApi
-import ru.shift.android_intensive_sample.details.LoanConverter
+import ru.shift.android_intensive_sample.details.data.LoanApi
+import ru.shift.android_intensive_sample.details.data.LoanConverter
 import ru.shift.android_intensive_sample.setSslSocketFactory
 import java.util.concurrent.TimeUnit
 

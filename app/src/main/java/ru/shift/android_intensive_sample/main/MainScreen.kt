@@ -31,7 +31,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
-import ru.shift.android_intensive_sample.details.DetailsScreen
+import ru.shift.android_intensive_sample.details.ui.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
 import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
 import ru.shift.android_intensive_sample.history.di.LoanHistoryViewModelFactory
