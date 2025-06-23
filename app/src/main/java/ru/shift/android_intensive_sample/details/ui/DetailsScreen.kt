@@ -90,6 +90,6 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 }
 
 private suspend fun getLoanById(loanId: Long): Loan {
-	val loanModel = NetworkModule.loanApi.getById(loanId)
-	return NetworkModule.loanConverter.convert(loanModel)
+	val loanModel = NetworkModule.getLoanUseCase.invoke(loanId)
+	return loanModel
 }
