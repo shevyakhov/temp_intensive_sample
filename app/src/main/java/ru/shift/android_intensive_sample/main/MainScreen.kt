@@ -14,6 +14,8 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -21,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -39,6 +42,16 @@ import ru.shift.android_intensive_sample.settings.SettingsScreen
 fun MainScreen() {
 	val navController = rememberNavController()
 	val selectedTab = rememberSaveable { mutableStateOf(NavigationOption.LOANS) }
+
+	LaunchedEffect(key1 = Unit) {
+		navController.addOnDestinationChangedListener { _, destination, _ ->
+			val openedOption = NavigationOption.entries.firstOrNull { destination.hasRoute(it.route) }
+
+			if (openedOption != null) {
+				selectedTab.value = openedOption
+			}
+		}
+	}
 
 	Scaffold { paddingValues: PaddingValues ->
 		Column(modifier = Modifier.padding(top = paddingValues.calculateTopPadding())) {
@@ -84,7 +97,7 @@ fun MainScreen() {
 	}
 }
 
-inline fun <reified T: Any> NavGraphBuilder.animatedComposable(noinline block: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit) {
+inline fun <reified T : Any> NavGraphBuilder.animatedComposable(noinline block: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit) {
 	composable<T>(
 		enterTransition = ENTER_TRANSITION,
 		exitTransition = EXIT_TRANSITION,
