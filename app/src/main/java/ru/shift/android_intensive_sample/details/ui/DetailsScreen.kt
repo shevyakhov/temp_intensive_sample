@@ -14,33 +14,25 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.details.domain.Loan
 import ru.shift.android_intensive_sample.details.presentation.DetailsScreenState
+import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
-import ru.shift.android_intensive_sample.network.NetworkModule
 
 @Composable
-fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
-	var state: DetailsScreenState by remember { mutableStateOf(DetailsScreenState.Loading) }
-	val coroutineScope = rememberCoroutineScope()
+fun DetailsScreen(
+	viewModel: LoanDetailsViewModel,
+	onBackClick: () -> Unit,
+) {
+	val state by viewModel.state.observeAsState(DetailsScreenState.Loading)
 
 	LaunchedEffect(Unit) {
-		try {
-			val loan = getLoanById(loanId)
-			state = DetailsScreenState.Content(loan = loan)
-		} catch (e: Exception) {
-			state = DetailsScreenState.Error(message = e.message.orEmpty())
-		}
+		viewModel.loadLoanDetails()
 	}
 
 	Column(modifier = Modifier.fillMaxSize()) {
@@ -66,27 +58,15 @@ fun DetailsScreen(loanId: Long, onBackClick: () -> Unit) {
 		}
 
 		when (val currentState = state) {
+			DetailsScreenState.Initial,
 			DetailsScreenState.Loading -> FullScreenProgressIndicator()
+
 			is DetailsScreenState.Content -> DetailsContent(currentState.loan)
+
 			is DetailsScreenState.Error -> DetailsError(
 				message = currentState.message,
-				onRetry = {
-					state = DetailsScreenState.Loading
-					coroutineScope.launch {
-						try {
-							val loan = getLoanById(loanId)
-							state = DetailsScreenState.Content(loan = loan)
-						} catch (e: Exception) {
-							state = DetailsScreenState.Error(message = e.message.orEmpty())
-						}
-					}
-				}
+				onRetry = { viewModel.loadLoanDetails() }
 			)
 		}
 	}
-}
-
-private suspend fun getLoanById(loanId: Long): Loan {
-	val loanModel = NetworkModule.getLoanUseCase.invoke(loanId)
-	return loanModel
 }

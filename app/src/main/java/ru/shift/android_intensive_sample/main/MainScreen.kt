@@ -31,6 +31,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
+import ru.shift.android_intensive_sample.details.di.LoanDetailsProvider
+import ru.shift.android_intensive_sample.details.di.LoanDetailsViewModelFactory
+import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.details.ui.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
 import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
@@ -80,12 +83,13 @@ fun MainScreen() {
 				}
 				animatedComposable<DetailsRoute> {
 					val destination = it.toRoute<DetailsRoute>()
+					val loanDetailsViewModel: LoanDetailsViewModel = viewModel(
+						factory = LoanDetailsViewModelFactory(LoanDetailsProvider.getLoanUseCase, destination.loanId)
+					)
 
 					DetailsScreen(
-						loanId = destination.loanId,
-						onBackClick = {
-							navController.navigateUp()
-						}
+						viewModel = loanDetailsViewModel,
+						onBackClick = { navController.navigateUp() },
 					)
 				}
 				animatedComposable<SettingsRoute> {
