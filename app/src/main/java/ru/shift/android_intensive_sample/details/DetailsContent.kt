@@ -11,10 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.data.LoanHistoryItem
-import ru.shift.android_intensive_sample.data.getLoanHistoryItems
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatLoanStatus
+import ru.shift.android_intensive_sample.history.data.repository.getLoanHistoryItems
+import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
 
 @Composable
 fun DetailsContent(

@@ -53,7 +53,6 @@ fun MainScreen() {
 							factory = LoanHistoryViewModelFactory(
 								LoanHistoryProvider.getLoanHistoryUseCase,
 								LoanHistoryProvider.getFilteredLoansUseCase,
-								LoanHistoryProvider.loanHistoryItemConverter,
 							)
 						)
 

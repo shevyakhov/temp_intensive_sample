@@ -1,4 +1,7 @@
-package ru.shift.android_intensive_sample.data
+package ru.shift.android_intensive_sample.history.data.repository
+
+import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.domain.entity.LoanStatus
 
 fun getLoanHistoryItems(): List<LoanHistoryItem> =
 	listOf(

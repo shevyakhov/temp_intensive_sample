@@ -3,7 +3,7 @@ package ru.shift.android_intensive_sample
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.data.LoanStatus
+import ru.shift.android_intensive_sample.history.domain.entity.LoanStatus
 import java.text.NumberFormat
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
