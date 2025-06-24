@@ -6,11 +6,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
 import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
-import ru.shift.android_intensive_sample.history.domain.usecase.findLoans
 
 class LoanHistoryViewModel(
 	private val getLoanHistoryUseCase: GetLoanHistoryUseCase,
+	private val getFilteredLoansUseCase: GetFilteredLoansUseCase,
 	private val loanHistoryItemConverter: LoanHistoryItemConverter
 ) : ViewModel() {
 
@@ -29,7 +30,7 @@ class LoanHistoryViewModel(
 				val loanHistoryItems = getLoanHistoryItems()
 				_state.value = LoanHistoryState.Content(
 					loans = loanHistoryItems,
-					searchState = findLoans(query = "", loanHistoryItems)
+					searchState = getSearchState(query = "", loanHistoryItems)
 				)
 			} catch (e: Exception) {
 				_state.value = LoanHistoryState.Error(message = e.message.orEmpty())
@@ -39,11 +40,24 @@ class LoanHistoryViewModel(
 
 	fun searchLoans(query: String) {
 		val currentState = _state.value as? LoanHistoryState.Content ?: return
-		_state.value = currentState.copy(searchState = findLoans(query, currentState.loans))
+		_state.value = currentState.copy(searchState = getSearchState(query, currentState.loans))
 	}
 
 	private suspend fun getLoanHistoryItems(): List<LoanHistoryItem> {
 		val loanHistoryItemModels = getLoanHistoryUseCase.invoke()
 		return loanHistoryItemModels.map(loanHistoryItemConverter::convert)
+	}
+
+	private fun getSearchState(query: String, loans: List<LoanHistoryItem>): SearchState {
+		val filteredLoans = getFilteredLoansUseCase(query, loans)
+
+		return if (filteredLoans.isEmpty()) {
+			SearchState.NotFound(query)
+		} else {
+			SearchState.Found(
+				query = query,
+				loans = filteredLoans,
+			)
+		}
 	}
 }

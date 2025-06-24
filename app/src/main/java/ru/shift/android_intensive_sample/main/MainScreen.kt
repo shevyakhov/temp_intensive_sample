@@ -50,7 +50,11 @@ fun MainScreen() {
 				entryProvider = entryProvider {
 					entry<HistoryRoute> {
 						val loanHistoryViewModel: LoanHistoryViewModel = viewModel(
-							factory = LoanHistoryViewModelFactory(LoanHistoryProvider.getLoanHistoryUseCase, LoanHistoryProvider.loanHistoryItemConverter)
+							factory = LoanHistoryViewModelFactory(
+								LoanHistoryProvider.getLoanHistoryUseCase,
+								LoanHistoryProvider.getFilteredLoansUseCase,
+								LoanHistoryProvider.loanHistoryItemConverter,
+							)
 						)
 
 						LoanHistoryScreen(
