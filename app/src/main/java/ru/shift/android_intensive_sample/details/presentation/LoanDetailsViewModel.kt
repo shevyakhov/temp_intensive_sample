@@ -1,0 +1,34 @@
+package ru.shift.android_intensive_sample.details.presentation
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import ru.shift.android_intensive_sample.details.domain.GetLoanUseCase
+
+class LoanDetailsViewModel(
+	private val getLoanUseCase: GetLoanUseCase,
+	private val loanId: Long,
+) : ViewModel() {
+
+	private val _state = MutableStateFlow<DetailsScreenState>(DetailsScreenState.Initial)
+	val state: StateFlow<DetailsScreenState> = _state
+
+	fun loadLoanDetails() {
+		if (_state.value is DetailsScreenState.Loading || state.value is DetailsScreenState.Content) {
+			return
+		}
+
+		_state.value = DetailsScreenState.Loading
+
+		viewModelScope.launch {
+			try {
+				val loan = getLoanUseCase.invoke(loanId)
+				_state.value = DetailsScreenState.Content(loan = loan)
+			} catch (e: Exception) {
+				_state.value = DetailsScreenState.Error(message = e.message.orEmpty())
+			}
+		}
+	}
+}

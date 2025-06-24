@@ -6,11 +6,6 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import ru.shift.android_intensive_sample.details.data.LoanApi
-import ru.shift.android_intensive_sample.details.data.LoanConverter
-import ru.shift.android_intensive_sample.details.data.LoanRepositoryImpl
-import ru.shift.android_intensive_sample.details.domain.GetLoanUseCase
-import ru.shift.android_intensive_sample.details.domain.LoanRepository
 import java.util.concurrent.TimeUnit
 
 private const val BASE_URL = "https://backend.shift-intensive.yc.ftc.ru/api/android/"
@@ -38,9 +33,4 @@ object NetworkModule {
 		.baseUrl(BASE_URL)
 		.addConverterFactory(converterFactory)
 		.build()
-
-	private val loanApi: LoanApi = retrofit.create(LoanApi::class.java)
-	private val loanConverter: LoanConverter = LoanConverter()
-	private val loanRepository: LoanRepository = LoanRepositoryImpl(loanApi, loanConverter)
-	val getLoanUseCase = GetLoanUseCase(loanRepository)
 }

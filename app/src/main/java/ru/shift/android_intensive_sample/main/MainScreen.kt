@@ -21,6 +21,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
+import ru.shift.android_intensive_sample.details.di.LoanDetailsProvider
+import ru.shift.android_intensive_sample.details.di.LoanDetailsViewModelFactory
+import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.details.ui.DetailsScreen
 import ru.shift.android_intensive_sample.history.HistoryRoute
 import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
@@ -63,9 +66,16 @@ fun MainScreen() {
 					}
 
 					entry<DetailsRoute> { route ->
+						val loanDetailsViewModel: LoanDetailsViewModel = viewModel(
+							factory = LoanDetailsViewModelFactory(
+								getLoanUseCase = LoanDetailsProvider.getLoanUseCase,
+								loanId = route.loanId,
+							)
+						)
+
 						DetailsScreen(
-							loanId = route.loanId,
-							onBackClick = { backStack.removeLastOrNull() }
+							viewModel = loanDetailsViewModel,
+							onBackClick = { backStack.removeLastOrNull() },
 						)
 					}
 

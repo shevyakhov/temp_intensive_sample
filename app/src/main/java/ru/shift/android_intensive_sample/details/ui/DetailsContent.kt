@@ -11,17 +11,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
+import ru.shift.android_intensive_sample.details.domain.Loan
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatLoanStatus
-import ru.shift.android_intensive_sample.history.data.repository.getLoanHistoryItems
-import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
 
 @Composable
 fun DetailsContent(
-	loanId: Long
+	loan: Loan,
 ) {
-	val loan = getLoanById(loanId)
-
 	Column {
 		DetailItem(nameResId = R.string.details_last_name, value = loan.lastName)
 		DetailItem(nameResId = R.string.details_first_name, value = loan.firstName)
@@ -41,8 +38,4 @@ private fun DetailItem(@StringRes nameResId: Int, value: String) {
 		Text(text = stringResource(nameResId), style = MaterialTheme.typography.labelLarge)
 		Text(text = value, style = MaterialTheme.typography.bodyLarge)
 	}
-}
-
-private fun getLoanById(loanId: Long): LoanHistoryItem {
-	return getLoanHistoryItems().first { it.id == loanId }
 }
