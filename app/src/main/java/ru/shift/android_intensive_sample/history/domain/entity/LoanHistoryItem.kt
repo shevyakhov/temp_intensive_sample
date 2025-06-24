@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.data
+package ru.shift.android_intensive_sample.history.domain.entity
 
 data class LoanHistoryItem(
 	val id: Long,

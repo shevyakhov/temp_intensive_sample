@@ -1,6 +1,6 @@
 package ru.shift.android_intensive_sample.details
 
-import ru.shift.android_intensive_sample.data.LoanStatus
+import ru.shift.android_intensive_sample.history.domain.entity.LoanStatus
 import java.time.LocalDateTime
 
 data class Loan(

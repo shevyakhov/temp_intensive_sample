@@ -20,7 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
 import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatBorrowerName
 import ru.shift.android_intensive_sample.formatLoanStatus

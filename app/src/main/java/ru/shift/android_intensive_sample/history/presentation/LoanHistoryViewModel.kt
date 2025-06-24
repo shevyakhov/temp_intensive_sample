@@ -5,14 +5,13 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-import ru.shift.android_intensive_sample.data.LoanHistoryItem
+import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
 import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
 import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
 
 class LoanHistoryViewModel(
 	private val getLoanHistoryUseCase: GetLoanHistoryUseCase,
 	private val getFilteredLoansUseCase: GetFilteredLoansUseCase,
-	private val loanHistoryItemConverter: LoanHistoryItemConverter
 ) : ViewModel() {
 
 	private val _state = MutableLiveData<LoanHistoryState>(LoanHistoryState.Initial)
@@ -27,7 +26,7 @@ class LoanHistoryViewModel(
 
 		viewModelScope.launch {
 			try {
-				val loanHistoryItems = getLoanHistoryItems()
+				val loanHistoryItems = getLoanHistoryUseCase.invoke()
 				_state.value = LoanHistoryState.Content(
 					loans = loanHistoryItems,
 					searchState = getSearchState(query = "", loanHistoryItems)
@@ -41,11 +40,6 @@ class LoanHistoryViewModel(
 	fun searchLoans(query: String) {
 		val currentState = _state.value as? LoanHistoryState.Content ?: return
 		_state.value = currentState.copy(searchState = getSearchState(query, currentState.loans))
-	}
-
-	private suspend fun getLoanHistoryItems(): List<LoanHistoryItem> {
-		val loanHistoryItemModels = getLoanHistoryUseCase.invoke()
-		return loanHistoryItemModels.map(loanHistoryItemConverter::convert)
 	}
 
 	private fun getSearchState(query: String, loans: List<LoanHistoryItem>): SearchState {

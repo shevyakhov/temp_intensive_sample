@@ -67,8 +67,7 @@ fun MainScreen() {
 					val loanHistoryViewModel: LoanHistoryViewModel = viewModel(
 						factory = LoanHistoryViewModelFactory(
 							LoanHistoryProvider.getLoanHistoryUseCase,
-							LoanHistoryProvider.getFilteredLoansUseCase,
-							LoanHistoryProvider.loanHistoryItemConverter
+							LoanHistoryProvider.getFilteredLoansUseCase
 						)
 					)
 
