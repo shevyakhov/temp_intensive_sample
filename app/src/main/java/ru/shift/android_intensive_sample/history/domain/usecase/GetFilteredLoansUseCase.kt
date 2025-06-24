@@ -1,0 +1,12 @@
+package ru.shift.android_intensive_sample.history.domain.usecase
+
+import ru.shift.android_intensive_sample.data.LoanHistoryItem
+
+class GetFilteredLoansUseCase {
+
+	operator fun invoke(query: String, loans: List<LoanHistoryItem>): List<LoanHistoryItem> =
+		loans.filter {
+			it.firstName.contains(query, ignoreCase = true) ||
+				it.lastName.contains(query, ignoreCase = true)
+		}
+}

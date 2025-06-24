@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import ru.shift.android_intensive_sample.history.data.LoanHistoryApi
 import ru.shift.android_intensive_sample.history.data.repository.LoanHistoryRepositoryImpl
 import ru.shift.android_intensive_sample.history.domain.repository.LoanHistoryRepository
+import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
 import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryItemConverter
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
@@ -15,12 +16,14 @@ object LoanHistoryProvider {
 	private val loanHistoryApi: LoanHistoryApi = retrofit.create(LoanHistoryApi::class.java)
 	private val loanHistoryRepository: LoanHistoryRepository = LoanHistoryRepositoryImpl(loanHistoryApi)
 	val getLoanHistoryUseCase = GetLoanHistoryUseCase(loanHistoryRepository)
+	val getFilteredLoansUseCase = GetFilteredLoansUseCase()
 	val loanHistoryItemConverter = LoanHistoryItemConverter()
 }
 
 @Suppress("UNCHECKED_CAST")
 class LoanHistoryViewModelFactory(
 	private val getLoanHistoryUseCase: GetLoanHistoryUseCase,
+	private val getFilteredLoansUseCase: GetFilteredLoansUseCase,
 	private val loanHistoryItemConverter: LoanHistoryItemConverter
 ) : ViewModelProvider.Factory {
 
@@ -28,6 +31,7 @@ class LoanHistoryViewModelFactory(
 		if (modelClass.isAssignableFrom(LoanHistoryViewModel::class.java)) {
 			return LoanHistoryViewModel(
 				getLoanHistoryUseCase,
+				getFilteredLoansUseCase,
 				loanHistoryItemConverter
 			) as T
 		}
