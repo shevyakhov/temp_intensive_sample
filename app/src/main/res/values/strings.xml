@@ -1,12 +1,8 @@
 <resources>
     <string name="app_name">android-intensive-sample</string>
 
-    <string name="history_name_pattern">%s %s.</string>
-    <string name="error_title">Произошла ошибка</string>
-    <string name="error_try_again">Повторить</string>
-    <string name="error_unknown_error">Неизвестная ошибка</string>
-
     <!--	Bottom Navigation -->
+    <string name="history_name_pattern">%s %s.</string>
     <string name="bottom_bar_loans">Займы</string>
     <string name="bottom_bar_settings">Настройки</string>
 
@@ -15,18 +11,6 @@
     <string name="history_search_not_found">По вашему запросу ничего не найдено</string>
     <string name="history_amount_with_percent_pattern">%s под %.2f%%</string>
 
-    <!--	Details Screen -->
-    <string name="details_title">Детали займа</string>
-    <string name="details_first_name">Имя</string>
-    <string name="details_last_name">Фамилия</string>
-    <string name="details_amount">Сумма</string>
-    <string name="details_percent">Процент</string>
-    <string name="details_percent_pattern">%.2f%%</string>
-    <string name="details_status">Статус займа</string>
-    <string name="details_phone">Телефон</string>
-    <string name="details_issue_date">Дата</string>
-    <string name="details_period">Период</string>
-    <string name="details_period_pattern">%d мес.</string>
 
     <!--	Settings Screen -->
     <string name="settings_title">Настройки</string>

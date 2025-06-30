@@ -2,13 +2,14 @@ package ru.shift.android_intensive_sample.di.details
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import ru.shift.android_intensive_sample.details.data.LoanApi
-import ru.shift.android_intensive_sample.details.data.LoanConverter
-import ru.shift.android_intensive_sample.details.data.LoanRepositoryImpl
-import ru.shift.android_intensive_sample.details.domain.GetLoanUseCase
-import ru.shift.android_intensive_sample.details.domain.LoanRepository
-import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.di.network.NetworkModule.retrofit
+import ru.shift.android_intensive_sample.feature.details.data.LoanApi
+import ru.shift.android_intensive_sample.feature.details.data.LoanConverter
+import ru.shift.android_intensive_sample.feature.details.data.LoanRepositoryImpl
+import ru.shift.android_intensive_sample.feature.details.domain.GetLoanUseCase
+import ru.shift.android_intensive_sample.feature.details.domain.LoanRepository
+import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
+import kotlin.jvm.java
 
 object LoanDetailsProvider {
 

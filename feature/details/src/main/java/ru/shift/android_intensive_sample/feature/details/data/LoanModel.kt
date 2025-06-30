@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details.data
+package ru.shift.android_intensive_sample.feature.details.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
