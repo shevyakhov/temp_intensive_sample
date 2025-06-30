@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import ru.shift.andorid_intensive_sample.component.theme.AndoridintensivesampleTheme
 import ru.shift.android_intensive_sample.MainScreen
-import ru.shift.android_intensive_sample.ui.theme.AndoridintensivesampleTheme
 
 class MainActivity : ComponentActivity() {
 

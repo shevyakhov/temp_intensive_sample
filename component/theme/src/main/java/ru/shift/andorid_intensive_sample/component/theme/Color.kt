@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.ui.theme
+package ru.shift.andorid_intensive_sample.component.theme
 
 import androidx.compose.ui.graphics.Color
 
