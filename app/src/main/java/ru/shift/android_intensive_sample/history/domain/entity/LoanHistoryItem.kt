@@ -1,5 +1,7 @@
 package ru.shift.android_intensive_sample.history.domain.entity
 
+import ru.shift.android_intensive_sample.shared.loan.domain.entity.LoanStatus
+
 data class LoanHistoryItem(
 	val id: Long,
 	val firstName: String,

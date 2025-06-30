@@ -12,9 +12,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.domain.Loan
-import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatDate
-import ru.shift.android_intensive_sample.formatLoanStatus
+import ru.shift.android_intensive_sample.shared.loan.ui.formatAmountText
+import ru.shift.android_intensive_sample.shared.loan.ui.formatLoanStatus
 
 @Composable
 fun DetailsContent(

@@ -20,12 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
-import ru.shift.android_intensive_sample.formatAmountText
 import ru.shift.android_intensive_sample.formatBorrowerName
-import ru.shift.android_intensive_sample.formatLoanStatus
+import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryState
 import ru.shift.android_intensive_sample.history.presentation.SearchState
+import ru.shift.android_intensive_sample.shared.loan.ui.formatAmountText
+import ru.shift.android_intensive_sample.shared.loan.ui.formatLoanStatus
 
 @Composable
 fun LoanHistoryContent(state: LoanHistoryState.Content, onItemClick: (loanId: Long) -> Unit, onSearchValueChange: (String) -> Unit) {
