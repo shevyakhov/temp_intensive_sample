@@ -6,11 +6,11 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import ru.shift.android_intensive_sample.details.data.LoanApi
-import ru.shift.android_intensive_sample.details.data.LoanConverter
-import ru.shift.android_intensive_sample.details.data.LoanRepositoryImpl
-import ru.shift.android_intensive_sample.details.domain.GetLoanUseCase
-import ru.shift.android_intensive_sample.details.domain.LoanRepository
+import ru.shift.android_intensive_sample.feature.details.data.LoanApi
+import ru.shift.android_intensive_sample.feature.details.data.LoanConverter
+import ru.shift.android_intensive_sample.feature.details.data.LoanRepositoryImpl
+import ru.shift.android_intensive_sample.feature.details.domain.GetLoanUseCase
+import ru.shift.android_intensive_sample.feature.details.domain.LoanRepository
 import ru.shift.android_intensive_sample.setSslSocketFactory
 import java.util.concurrent.TimeUnit
 

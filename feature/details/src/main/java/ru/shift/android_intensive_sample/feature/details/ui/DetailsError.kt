@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details.ui
+package ru.shift.android_intensive_sample.feature.details.ui
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -6,7 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import ru.shift.andorid_intensive_sample.R
+import ru.shift.andorid_intensive_sample.shared.loan.R
 
 @Composable
 fun DetailsError(message: String, onRetry: () -> Unit) {

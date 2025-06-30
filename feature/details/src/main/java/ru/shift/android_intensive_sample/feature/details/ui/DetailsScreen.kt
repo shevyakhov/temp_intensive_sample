@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details.ui
+package ru.shift.android_intensive_sample.feature.details.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,10 +19,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import ru.shift.andorid_intensive_sample.R
+import ru.shift.andorid_intensive_sample.feature.details.R
 import ru.shift.android_intensive_sample.component.progress.FullScreenProgressIndicator
-import ru.shift.android_intensive_sample.details.presentation.DetailsScreenState
-import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
+import ru.shift.android_intensive_sample.feature.details.presentation.DetailsScreenState
+import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
 
 @Composable
 fun DetailsScreen(

@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details.ui
+package ru.shift.android_intensive_sample.feature.details.ui
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -10,9 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import ru.shift.andorid_intensive_sample.R
+import ru.shift.andorid_intensive_sample.feature.details.R
 import ru.shift.andorid_intensive_sample.util.date.formatDate
-import ru.shift.android_intensive_sample.details.domain.Loan
+import ru.shift.android_intensive_sample.feature.details.domain.Loan
 import ru.shift.android_intensive_sample.shared.loan.ui.formatAmountText
 import ru.shift.android_intensive_sample.shared.loan.ui.formatLoanStatus
 

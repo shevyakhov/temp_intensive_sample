@@ -5,4 +5,8 @@
     <string name="approved">Одобрена</string>
     <string name="registered">На рассмотрении</string>
     <string name="rejected">Отклонена</string>
+
+    <string name="error_title">Произошла ошибка</string>
+    <string name="error_try_again">Повторить</string>
+    <string name="error_unknown_error">Неизвестная ошибка</string>
 </resources>

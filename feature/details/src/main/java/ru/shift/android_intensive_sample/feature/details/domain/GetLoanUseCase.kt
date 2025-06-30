@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.details.domain
+package ru.shift.android_intensive_sample.feature.details.domain
 
 class GetLoanUseCase(private val repository: LoanRepository) {
 

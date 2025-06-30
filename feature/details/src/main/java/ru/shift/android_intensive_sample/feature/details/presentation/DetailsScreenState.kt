@@ -1,6 +1,6 @@
-package ru.shift.android_intensive_sample.details.presentation
+package ru.shift.android_intensive_sample.feature.details.presentation
 
-import ru.shift.android_intensive_sample.details.domain.Loan
+import ru.shift.android_intensive_sample.feature.details.domain.Loan
 
 sealed interface DetailsScreenState {
 
