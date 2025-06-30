@@ -34,12 +34,8 @@ fun StateHoistingScreen(
 
     StateHoistingExample(
         text = state.value,
-        onTextChanged = {
-            viewModel.handlePasswordInput(it)
-        },
-        onButtonClick = {
-            viewModel.clearText()
-        }
+        onTextChanged = viewModel::handlePasswordInput,
+        onButtonClick = viewModel::clearText
     )
 }
 
