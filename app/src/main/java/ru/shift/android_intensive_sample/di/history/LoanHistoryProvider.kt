@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history.di
+package ru.shift.android_intensive_sample.di.history
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -9,7 +9,7 @@ import ru.shift.android_intensive_sample.history.domain.repository.LoanHistoryRe
 import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
 import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
-import ru.shift.android_intensive_sample.network.NetworkModule.retrofit
+import ru.shift.android_intensive_sample.di.network.NetworkModule.retrofit
 
 object LoanHistoryProvider {
 
