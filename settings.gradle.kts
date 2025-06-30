@@ -26,3 +26,4 @@ rootProject.name = "android-intensive-sample"
 include(":app")
 include(":component:theme")
 include(":shared:loan")
+include(":util:date")

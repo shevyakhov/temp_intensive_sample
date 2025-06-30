@@ -47,6 +47,7 @@ kotlin {
 dependencies {
 	implementation(project(":component:theme"))
 	implementation(project(":shared:loan"))
+	implementation(project(":util:date"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
