@@ -20,9 +20,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ru.shift.andorid_intensive_sample.R
+import ru.shift.android_intensive_sample.component.progress.FullScreenProgressIndicator
 import ru.shift.android_intensive_sample.details.presentation.DetailsScreenState
 import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
-import ru.shift.android_intensive_sample.main.FullScreenProgressIndicator
 
 @Composable
 fun DetailsScreen(

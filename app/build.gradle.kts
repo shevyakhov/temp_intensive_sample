@@ -45,6 +45,7 @@ kotlin {
 }
 
 dependencies {
+	implementation(project(":component:progress"))
 	implementation(project(":component:theme"))
 	implementation(project(":shared:loan"))
 	implementation(project(":util:date"))

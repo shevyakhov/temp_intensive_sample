@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.main
+package ru.shift.android_intensive_sample.component.progress
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize

@@ -25,5 +25,6 @@ dependencyResolutionManagement {
 rootProject.name = "android-intensive-sample"
 include(":app")
 include(":component:theme")
+include(":component:progress")
 include(":shared:loan")
 include(":util:date")
