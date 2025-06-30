@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -103,25 +104,26 @@ private fun Password(text: String, onTextChanged: (String) -> Unit) {
     Spacer(Modifier.height(2.dp))
 
     val isVisible = progress > 0 && progress < 0.4f || progress > 0.85f && progress <= 1
-    AnimatedVisibility(
-        visible = isVisible,
-        enter = fadeIn(tween(300)) + slideInHorizontally(),
-        exit = fadeOut(tween(200)) + slideOutHorizontally { it / 2 }
-    ) {
-        val message = when {
-            progress > 0.8f -> "Strong Password"
-            progress > 0.45f -> ""
-            progress > 0 -> "Weak password"
-            else -> ""
+    Box(modifier = Modifier.height(50.dp)) {
+        AnimatedVisibility(
+            visible = isVisible,
+            enter = fadeIn(tween(300)) + slideInHorizontally(),
+            exit = fadeOut(tween(200)) + slideOutHorizontally { it / 2 }
+        ) {
+            val message = when {
+                progress > 0.8f -> "Strong Password"
+                progress > 0.45f -> ""
+                progress > 0 -> "Weak password"
+                else -> ""
+            }
+            
+            Text(
+                text = message,
+                color = if (progress > 0.75f) Color.Blue else Color.Red,
+                modifier = Modifier
+                    .fillMaxWidth(),
+            )
         }
-        
-        Text(
-            text = message,
-            color = if (progress > 0.75f) Color.Blue else Color.Red,
-            modifier = Modifier
-                .height(50.dp)
-                .fillMaxWidth(),
-        )
     }
 }
 
