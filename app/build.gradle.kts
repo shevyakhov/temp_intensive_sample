@@ -42,6 +42,7 @@ android {
 
 dependencies {
     implementation(project(":component:theme"))
+    implementation(project(":component:progress"))
     implementation(project(":shared:loan"))
     implementation(project(":util:date"))
 
