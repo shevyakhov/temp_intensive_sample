@@ -1,5 +1,8 @@
 package ru.shift.android_intensive_sample.ui.compose
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -98,9 +101,16 @@ private fun Password(text: String, onTextChanged: (String) -> Unit) {
 
 @Composable
 fun ProgressBar(progress: Float) {
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress,
+        animationSpec = tween(
+            durationMillis = 500,
+            easing = FastOutSlowInEasing
+        ), label = "progressAnimation"
+    )
     LinearProgressIndicator(
         modifier = Modifier.fillMaxWidth(),
-        progress = { progress }
+        progress = { animatedProgress }
     )
 }
 
