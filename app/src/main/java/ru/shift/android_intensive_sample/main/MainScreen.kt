@@ -21,13 +21,13 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.details.DetailsRoute
-import ru.shift.android_intensive_sample.details.di.LoanDetailsProvider
-import ru.shift.android_intensive_sample.details.di.LoanDetailsViewModelFactory
 import ru.shift.android_intensive_sample.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.details.ui.DetailsScreen
+import ru.shift.android_intensive_sample.di.details.LoanDetailsProvider
+import ru.shift.android_intensive_sample.di.details.LoanDetailsViewModelFactory
+import ru.shift.android_intensive_sample.di.history.LoanHistoryProvider
+import ru.shift.android_intensive_sample.di.history.LoanHistoryViewModelFactory
 import ru.shift.android_intensive_sample.history.HistoryRoute
-import ru.shift.android_intensive_sample.history.di.LoanHistoryProvider
-import ru.shift.android_intensive_sample.history.di.LoanHistoryViewModelFactory
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
 import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 import ru.shift.android_intensive_sample.main.ENTER_TRANSITION

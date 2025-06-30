@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.network
+package ru.shift.android_intensive_sample.di.network
 
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
