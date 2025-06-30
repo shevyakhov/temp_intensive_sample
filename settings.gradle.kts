@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "android-intensive-sample"
 include(":app")
+include(":component:theme")
