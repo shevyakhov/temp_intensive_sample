@@ -30,12 +30,12 @@ import ru.shift.android_intensive_sample.feature.details.ui.DetailsScreen
 import ru.shift.android_intensive_sample.feature.history.HistoryRoute
 import ru.shift.android_intensive_sample.feature.history.presentation.LoanHistoryViewModel
 import ru.shift.android_intensive_sample.feature.history.ui.LoanHistoryScreen
+import ru.shift.android_intensive_sample.feature.settings.SettingsRoute
+import ru.shift.android_intensive_sample.feature.settings.ui.SettingsScreen
 import ru.shift.android_intensive_sample.main.ENTER_TRANSITION
 import ru.shift.android_intensive_sample.main.EXIT_TRANSITION
 import ru.shift.android_intensive_sample.main.NavigationOption
 import ru.shift.android_intensive_sample.main.PREDICTIVE_EXIT_TRANSITION
-import ru.shift.android_intensive_sample.settings.SettingsRoute
-import ru.shift.android_intensive_sample.settings.SettingsScreen
 
 @Composable
 fun MainScreen() {

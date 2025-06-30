@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.settings
+package ru.shift.android_intensive_sample.feature.settings.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import ru.shift.andorid_intensive_sample.R
+import ru.shift.andorid_intensive_sample.feature.settings.R
 
 @Composable
 fun SettingsScreen() {

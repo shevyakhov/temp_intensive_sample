@@ -4,8 +4,4 @@
     <!--	Bottom Navigation -->
     <string name="bottom_bar_loans">Займы</string>
     <string name="bottom_bar_settings">Настройки</string>
-
-    <!--	Settings Screen -->
-    <string name="settings_title">Настройки</string>
-    <string name="settings_text">Скоро тут будут крутые настройки</string>
 </resources>
