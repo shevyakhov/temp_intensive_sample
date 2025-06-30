@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -58,12 +59,26 @@ fun StateHoistingExample(
 
         Password(text, onTextChanged = onTextChanged)
 
+        val isEnabled = text.isNotEmpty()
+        val animatedScale by animateFloatAsState(
+            targetValue = if (isEnabled) 1f else 0.95f,
+            animationSpec = tween(durationMillis = 300), label = "buttonScale"
+        )
+        val animatedAlpha by animateFloatAsState(
+            targetValue = if (isEnabled) 1f else 0.5f,
+            animationSpec = tween(durationMillis = 300), label = "buttonAlpha"
+        )
         Button(
-            enabled = text.isNotEmpty(),
+            enabled = isEnabled,
             onClick = onButtonClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 140.dp)
+                .graphicsLayer {
+                    alpha = animatedAlpha
+                    scaleX = animatedScale
+                    scaleY = animatedScale
+                }
         ) {
             Text("Next")
         }
