@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,18 +23,32 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ru.shift.android_intensive_sample.presentation.MainViewModel
 import ru.shift.android_intensive_sample.ui.theme.AndoridintensivesampleTheme
 
 @Composable
 fun StateHoistingScreen(
+    viewModel: MainViewModel
 ) {
-    StateHoistingExample()
+    val state = viewModel.state.collectAsState()
+
+    StateHoistingExample(
+        text = state.value,
+        onTextChanged = {
+            viewModel.handlePasswordInput(it)
+        },
+        onButtonClick = {
+            viewModel.clearText()
+        }
+    )
 }
 
 @Composable
 fun StateHoistingExample(
+    text: String,
+    onTextChanged: (String) -> Unit,
+    onButtonClick: () -> Unit
 ) {
-    var text by remember { mutableStateOf("") }
     Column(modifier = Modifier.padding(20.dp)) {
         Text(
             "Password Checker",
@@ -42,13 +57,11 @@ fun StateHoistingExample(
             fontWeight = FontWeight.Bold
         )
 
-        Password(text, onTextChanged = { newValue ->
-            text = newValue.take(20)
-        })
+        Password(text, onTextChanged = onTextChanged)
 
         Button(
             enabled = text.isNotEmpty(),
-            onClick = { text = "" },
+            onClick = onButtonClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 140.dp)
@@ -111,6 +124,10 @@ fun EditText(text: String, onTextChanged: (String) -> Unit) {
 @Composable
 private fun PreviewStateHoistingExample() {
     AndoridintensivesampleTheme {
-        StateHoistingExample()
+        StateHoistingExample(
+            text = "",
+            onTextChanged = {},
+            onButtonClick = {}
+        )
     }
 }
