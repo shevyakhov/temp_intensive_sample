@@ -2,15 +2,8 @@
     <string name="app_name">android-intensive-sample</string>
 
     <!--	Bottom Navigation -->
-    <string name="history_name_pattern">%s %s.</string>
     <string name="bottom_bar_loans">Займы</string>
     <string name="bottom_bar_settings">Настройки</string>
-
-    <string name="history_title">Список займов</string>
-    <string name="history_search">Поиск</string>
-    <string name="history_search_not_found">По вашему запросу ничего не найдено</string>
-    <string name="history_amount_with_percent_pattern">%s под %.2f%%</string>
-
 
     <!--	Settings Screen -->
     <string name="settings_title">Настройки</string>

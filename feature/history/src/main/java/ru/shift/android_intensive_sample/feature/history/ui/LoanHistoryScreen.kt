@@ -12,7 +12,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import ru.shift.andorid_intensive_sample.R
+import ru.shift.andorid_intensive_sample.feature.history.R
 import ru.shift.android_intensive_sample.component.progress.FullScreenProgressIndicator
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryState
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel

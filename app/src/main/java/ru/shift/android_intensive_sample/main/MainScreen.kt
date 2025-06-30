@@ -37,7 +37,7 @@ import ru.shift.android_intensive_sample.di.history.LoanHistoryViewModelFactory
 import ru.shift.android_intensive_sample.feature.details.DetailsRoute
 import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.feature.details.ui.DetailsScreen
-import ru.shift.android_intensive_sample.history.HistoryRoute
+import ru.shift.android_intensive_sample.feature.history.HistoryRoute
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
 import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 import ru.shift.android_intensive_sample.settings.SettingsRoute

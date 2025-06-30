@@ -46,6 +46,7 @@ dependencies {
     implementation(project(":shared:loan"))
     implementation(project(":util:date"))
     implementation(project(":feature:details"))
+    implementation(project(":feature:history"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

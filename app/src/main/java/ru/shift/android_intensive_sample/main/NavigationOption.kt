@@ -1,6 +1,6 @@
 package ru.shift.android_intensive_sample.main
 
-import ru.shift.android_intensive_sample.history.HistoryRoute
+import ru.shift.android_intensive_sample.feature.history.HistoryRoute
 import ru.shift.android_intensive_sample.settings.SettingsRoute
 import kotlin.reflect.KClass
 
