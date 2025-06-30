@@ -33,6 +33,7 @@ fun StateHoistingScreen(
 @Composable
 fun StateHoistingExample(
 ) {
+    var text by remember { mutableStateOf("") }
     Column(modifier = Modifier.padding(20.dp)) {
         Text(
             "Password Checker",
@@ -41,10 +42,13 @@ fun StateHoistingExample(
             fontWeight = FontWeight.Bold
         )
 
-        Password()
+        Password(text, onTextChanged = { newValue ->
+            text = newValue.take(20)
+        })
 
         Button(
-            onClick = {},
+            enabled = text.isNotEmpty(),
+            onClick = { text = "" },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 140.dp)
@@ -55,13 +59,10 @@ fun StateHoistingExample(
 }
 
 @Composable
-private fun Password() {
-    var text by remember { mutableStateOf("") }
+private fun Password(text: String, onTextChanged: (String) -> Unit) {
     val progress = minOf(text.length / 20f, 1f)
 
-    EditText(text, onTextChanged = { newValue ->
-        text = newValue
-    })
+    EditText(text, onTextChanged = onTextChanged)
 
     ProgressBar(
         progress = progress
