@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history.data
+package ru.shift.android_intensive_sample.feature.history.data
 
 import retrofit2.http.GET
 

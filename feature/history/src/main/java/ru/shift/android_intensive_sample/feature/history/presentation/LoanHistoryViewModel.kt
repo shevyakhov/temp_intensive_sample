@@ -1,13 +1,13 @@
-package ru.shift.android_intensive_sample.history.presentation
+package ru.shift.android_intensive_sample.feature.history.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
-import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
-import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
+import ru.shift.android_intensive_sample.feature.history.domain.entity.LoanHistoryItem
+import ru.shift.android_intensive_sample.feature.history.domain.usecase.GetFilteredLoansUseCase
+import ru.shift.android_intensive_sample.feature.history.domain.usecase.GetLoanHistoryUseCase
 
 class LoanHistoryViewModel(
 	private val getLoanHistoryUseCase: GetLoanHistoryUseCase,

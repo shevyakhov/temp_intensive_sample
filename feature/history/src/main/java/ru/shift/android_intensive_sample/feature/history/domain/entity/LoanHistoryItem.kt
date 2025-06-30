@@ -1,4 +1,4 @@
-package ru.shift.android_intensive_sample.history.domain.entity
+package ru.shift.android_intensive_sample.feature.history.domain.entity
 
 import ru.shift.android_intensive_sample.shared.loan.domain.entity.LoanStatus
 

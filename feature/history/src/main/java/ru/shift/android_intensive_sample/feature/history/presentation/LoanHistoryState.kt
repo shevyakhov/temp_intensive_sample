@@ -1,6 +1,6 @@
-package ru.shift.android_intensive_sample.history.presentation
+package ru.shift.android_intensive_sample.feature.history.presentation
 
-import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
+import ru.shift.android_intensive_sample.feature.history.domain.entity.LoanHistoryItem
 
 sealed interface LoanHistoryState {
 
