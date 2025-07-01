@@ -9,11 +9,10 @@ import ru.shift.android_intensive_sample.history.domain.repository.LoanHistoryRe
 import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
 import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
 import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
-import ru.shift.android_intensive_sample.di.network.NetworkModule.retrofit
 
 object LoanHistoryProvider {
 
-	private val loanHistoryApi: LoanHistoryApi = retrofit.create(LoanHistoryApi::class.java)
+	private val loanHistoryApi: LoanHistoryApi = TODO("Заменить ручной DI на Koin") //retrofit.create(LoanHistoryApi::class.java)
 	private val loanHistoryItemConverter = LoanHistoryItemConverter()
 	private val loanHistoryRepository: LoanHistoryRepository = LoanHistoryRepositoryImpl(loanHistoryApi, loanHistoryItemConverter)
 	val getLoanHistoryUseCase = GetLoanHistoryUseCase(loanHistoryRepository)

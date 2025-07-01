@@ -8,11 +8,10 @@ import ru.shift.android_intensive_sample.feature.details.data.LoanRepositoryImpl
 import ru.shift.android_intensive_sample.feature.details.domain.GetLoanUseCase
 import ru.shift.android_intensive_sample.feature.details.domain.LoanRepository
 import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
-import ru.shift.android_intensive_sample.di.network.NetworkModule.retrofit
 
 object LoanDetailsProvider {
 
-	private val loanApi: LoanApi = retrofit.create(LoanApi::class.java)
+	private val loanApi: LoanApi = TODO("Заменить ручной DI на Koin") //koinInject(LoanApi::class.java).create(LoanApi::class.java)
 	private val loanConverter = LoanConverter()
 	private val loanRepository: LoanRepository = LoanRepositoryImpl(loanApi, loanConverter)
 	val getLoanUseCase = GetLoanUseCase(loanRepository)
