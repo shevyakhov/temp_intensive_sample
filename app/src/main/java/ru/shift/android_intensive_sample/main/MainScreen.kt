@@ -20,7 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -30,11 +29,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 import ru.shift.andorid_intensive_sample.R
-import ru.shift.android_intensive_sample.di.details.LoanDetailsProvider
-import ru.shift.android_intensive_sample.di.details.LoanDetailsViewModelFactory
 import ru.shift.android_intensive_sample.feature.details.DetailsRoute
-import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.feature.details.ui.DetailsScreen
 import ru.shift.android_intensive_sample.feature.history.HistoryRoute
 import ru.shift.android_intensive_sample.feature.settings.SettingsRoute
@@ -74,12 +71,9 @@ fun MainScreen() {
 				}
 				animatedComposable<DetailsRoute> {
 					val destination = it.toRoute<DetailsRoute>()
-					val loanDetailsViewModel: LoanDetailsViewModel = viewModel(
-						factory = LoanDetailsViewModelFactory(LoanDetailsProvider.getLoanUseCase, destination.loanId)
-					)
 
 					DetailsScreen(
-						viewModel = loanDetailsViewModel,
+						viewModel = koinViewModel { parametersOf(destination.loanId) },
 						onBackClick = { navController.navigateUp() },
 					)
 				}
