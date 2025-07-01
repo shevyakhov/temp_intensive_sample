@@ -29,19 +29,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import org.koin.androidx.compose.koinViewModel
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.di.details.LoanDetailsProvider
 import ru.shift.android_intensive_sample.di.details.LoanDetailsViewModelFactory
-import ru.shift.android_intensive_sample.di.history.LoanHistoryProvider
-import ru.shift.android_intensive_sample.di.history.LoanHistoryViewModelFactory
 import ru.shift.android_intensive_sample.feature.details.DetailsRoute
 import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
 import ru.shift.android_intensive_sample.feature.details.ui.DetailsScreen
 import ru.shift.android_intensive_sample.feature.history.HistoryRoute
-import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewModel
-import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 import ru.shift.android_intensive_sample.feature.settings.SettingsRoute
 import ru.shift.android_intensive_sample.feature.settings.ui.SettingsScreen
+import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
@@ -67,15 +65,8 @@ fun MainScreen() {
 				startDestination = HistoryRoute,
 			) {
 				animatedComposable<HistoryRoute> {
-					val loanHistoryViewModel: LoanHistoryViewModel = viewModel(
-						factory = LoanHistoryViewModelFactory(
-							LoanHistoryProvider.getLoanHistoryUseCase,
-							LoanHistoryProvider.getFilteredLoansUseCase
-						)
-					)
-
 					LoanHistoryScreen(
-						loanHistoryViewModel = loanHistoryViewModel,
+						loanHistoryViewModel = koinViewModel(),
 						onItemClick = { loanId ->
 							navController.navigate(DetailsRoute(loanId))
 						}
