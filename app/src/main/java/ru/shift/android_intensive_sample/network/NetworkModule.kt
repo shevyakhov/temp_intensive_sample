@@ -9,6 +9,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.create
 import ru.shift.android_intensive_sample.history.LoanHistoryApi
 import ru.shift.android_intensive_sample.history.LoanHistoryItemConverter
+import ru.shift.android_intensive_sample.setSslSocketFactory
 import java.util.concurrent.TimeUnit
 
 private const val BASE_URL = "https://shift-intensive.ru/api/android/"
@@ -29,6 +30,7 @@ object NetworkModule {
 		.connectTimeout(CONNECT_TIMEOUT, TimeUnit.SECONDS)
 		.readTimeout(READ_TIMEOUT, TimeUnit.SECONDS)
 		.writeTimeout(WRITE_TIMEOUT, TimeUnit.SECONDS)
+		.setSslSocketFactory()
 		.build()
 
 	private val retrofit = Retrofit.Builder()
