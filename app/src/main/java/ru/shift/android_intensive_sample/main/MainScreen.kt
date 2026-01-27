@@ -71,12 +71,7 @@ fun MainScreen() {
 				startDestination = HistoryRoute,
 			) {
 				animatedComposable<HistoryRoute> {
-					LoanHistoryScreen(
-						loanHistoryViewModel = koinViewModel(),
-						onItemClick = { loanId ->
-							navController.navigate(DetailsRoute(loanId))
-						}
-					)
+					LoanHistoryScreen(loanHistoryViewModel = koinViewModel())
 				}
 				animatedComposable<DetailsRoute> {
 					val destination = it.toRoute<DetailsRoute>()

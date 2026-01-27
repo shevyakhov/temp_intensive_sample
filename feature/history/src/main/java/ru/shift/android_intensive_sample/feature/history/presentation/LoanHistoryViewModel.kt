@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
+import ru.shift.android_intensive_sample.feature.history.presentation.HistoryRouter
 import ru.shift.android_intensive_sample.history.domain.entity.LoanHistoryItem
 import ru.shift.android_intensive_sample.history.domain.usecase.GetFilteredLoansUseCase
 import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUseCase
@@ -12,6 +13,7 @@ import ru.shift.android_intensive_sample.history.domain.usecase.GetLoanHistoryUs
 class LoanHistoryViewModel(
 	private val getLoanHistoryUseCase: GetLoanHistoryUseCase,
 	private val getFilteredLoansUseCase: GetFilteredLoansUseCase,
+	private val router: HistoryRouter,
 ) : ViewModel() {
 
 	private val _state = MutableLiveData<LoanHistoryState>(LoanHistoryState.Initial)
@@ -53,5 +55,9 @@ class LoanHistoryViewModel(
 				loans = filteredLoans,
 			)
 		}
+	}
+
+	fun openLoan(loanId: Long) {
+		router.openLoan(loanId)
 	}
 }

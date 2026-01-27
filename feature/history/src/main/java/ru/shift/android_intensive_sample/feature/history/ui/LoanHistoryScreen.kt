@@ -20,7 +20,6 @@ import ru.shift.android_intensive_sample.history.presentation.LoanHistoryViewMod
 @Composable
 fun LoanHistoryScreen(
 	loanHistoryViewModel: LoanHistoryViewModel,
-	onItemClick: (loanId: Long) -> Unit,
 	modifier: Modifier = Modifier
 ) {
 	val state by loanHistoryViewModel.state.observeAsState(LoanHistoryState.Loading)
@@ -38,7 +37,7 @@ fun LoanHistoryScreen(
 
 			is LoanHistoryState.Content -> LoanHistoryContent(
 				state = currentState,
-				onItemClick = onItemClick,
+				onItemClick = loanHistoryViewModel::openLoan,
 				onSearchValueChange = { loanHistoryViewModel.searchLoans(it) }
 			)
 
