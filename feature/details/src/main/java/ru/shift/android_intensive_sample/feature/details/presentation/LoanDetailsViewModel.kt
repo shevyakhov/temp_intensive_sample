@@ -9,6 +9,7 @@ import ru.shift.android_intensive_sample.feature.details.domain.GetLoanUseCase
 
 class LoanDetailsViewModel(
 	private val getLoanUseCase: GetLoanUseCase,
+	private val router: DetailsRouter,
 	private val loanId: Long,
 ) : ViewModel() {
 
@@ -30,5 +31,9 @@ class LoanDetailsViewModel(
 				_state.value = DetailsScreenState.Error(message = e.message.orEmpty())
 			}
 		}
+	}
+
+	fun goBack() {
+		router.goBack()
 	}
 }

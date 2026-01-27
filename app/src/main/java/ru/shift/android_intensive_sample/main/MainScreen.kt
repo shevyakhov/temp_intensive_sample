@@ -77,8 +77,7 @@ fun MainScreen() {
 					val destination = it.toRoute<DetailsRoute>()
 
 					DetailsScreen(
-						viewModel = koinViewModel { parametersOf(destination.loanId) },
-						onBackClick = { navController.navigateUp() },
+						viewModel = koinViewModel { parametersOf(destination.loanId) }
 					)
 				}
 				animatedComposable<SettingsRoute> {

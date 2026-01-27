@@ -25,10 +25,7 @@ import ru.shift.android_intensive_sample.feature.details.presentation.DetailsScr
 import ru.shift.android_intensive_sample.feature.details.presentation.LoanDetailsViewModel
 
 @Composable
-fun DetailsScreen(
-	viewModel: LoanDetailsViewModel,
-	onBackClick: () -> Unit,
-) {
+fun DetailsScreen(viewModel: LoanDetailsViewModel) {
 	val state by viewModel.state.observeAsState(DetailsScreenState.Loading)
 
 	LaunchedEffect(Unit) {
@@ -40,7 +37,7 @@ fun DetailsScreen(
 		Row(
 			verticalAlignment = Alignment.CenterVertically,
 		) {
-			IconButton(onClick = onBackClick) {
+			IconButton(onClick = viewModel::goBack) {
 				Icon(
 					modifier = Modifier.padding(start = 8.dp),
 					imageVector = Icons.AutoMirrored.Default.ArrowBack,

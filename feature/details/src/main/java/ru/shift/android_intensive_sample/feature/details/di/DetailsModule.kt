@@ -22,6 +22,7 @@ val detailsModule = module {
 	viewModel { (loanId: Long) ->
 		LoanDetailsViewModel(
 			getLoanUseCase = get(),
+			router = get(),
 			loanId = loanId,
 		)
 	}
