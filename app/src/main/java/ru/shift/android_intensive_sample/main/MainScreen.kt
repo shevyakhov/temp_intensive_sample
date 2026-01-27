@@ -15,11 +15,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -38,6 +38,8 @@ import ru.shift.android_intensive_sample.feature.history.HistoryRoute
 import ru.shift.android_intensive_sample.feature.settings.SettingsRoute
 import ru.shift.android_intensive_sample.feature.settings.ui.SettingsScreen
 import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
+import ru.shift.android_intensive_sample.main.presentation.MainViewModel
+import ru.shift.android_intensive_sample.main.presentation.NavigationOption
 import ru.shift.android_intensive_sample.navigation.NavControllerHolder
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -46,15 +48,14 @@ fun MainScreen() {
 	val navController = rememberNavController()
 	val globalRouterImpl = koinInject<NavControllerHolder>()
 
-	val selectedTab = rememberSaveable { mutableStateOf(NavigationOption.LOANS) }
+	val mainViewModel = koinViewModel<MainViewModel>()
+
+	val state by mainViewModel.state.collectAsStateWithLifecycle()
 
 	DisposableEffect(key1 = Unit) {
 		navController.addOnDestinationChangedListener { _, destination, _ ->
-			val openedOption = NavigationOption.entries.firstOrNull { destination.hasRoute(it.route) }
-
-			if (openedOption != null) {
-				selectedTab.value = openedOption
-			}
+			val openedOption = state.navigationOptions.firstOrNull { destination.hasRoute(it.route) }
+			mainViewModel.handleOpenedScreen(openedOption)
 		}
 
 		globalRouterImpl.setNavController(navController)
@@ -85,16 +86,9 @@ fun MainScreen() {
 				}
 			}
 			BottomNavigation(
-				navigationOptions = NavigationOption.entries,
-				selectedNavigationOption = selectedTab.value,
-				onItemClicked = { navOption ->
-					when (navOption) {
-						NavigationOption.LOANS    -> navController.openPoppingAllPrevious(HistoryRoute)
-						NavigationOption.SETTINGS -> navController.openPoppingAllPrevious(SettingsRoute)
-					}
-
-					selectedTab.value = navOption
-				}
+				navigationOptions = state.navigationOptions,
+				selectedNavigationOption = state.selectedNavOption,
+				onItemClicked = mainViewModel::openOption,
 			)
 		}
 	}
@@ -113,7 +107,7 @@ inline fun <reified T : Any> NavGraphBuilder.animatedComposable(noinline block: 
 @Composable
 private fun BottomNavigation(
 	navigationOptions: List<NavigationOption>,
-	selectedNavigationOption: NavigationOption,
+	selectedNavigationOption: NavigationOption?,
 	onItemClicked: (NavigationOption) -> Unit,
 ) {
 	NavigationBar {
