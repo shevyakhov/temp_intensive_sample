@@ -8,6 +8,7 @@ import org.koin.core.logger.Level
 import ru.shift.android_intensive_sample.di.network.networkModule
 import ru.shift.android_intensive_sample.feature.details.di.detailsModule
 import ru.shift.android_intensive_sample.feature.history.di.historyModule
+import ru.shift.android_intensive_sample.navigation.di.navigationModule
 
 class ShiftApplication : Application() {
 
@@ -19,6 +20,7 @@ class ShiftApplication : Application() {
 			androidContext(this@ShiftApplication)
 
 			modules(
+				navigationModule,
 				networkModule,
 				historyModule,
 				detailsModule,
