@@ -14,7 +14,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -29,6 +29,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import ru.shift.andorid_intensive_sample.R
 import ru.shift.android_intensive_sample.feature.details.DetailsRoute
@@ -37,20 +38,28 @@ import ru.shift.android_intensive_sample.feature.history.HistoryRoute
 import ru.shift.android_intensive_sample.feature.settings.SettingsRoute
 import ru.shift.android_intensive_sample.feature.settings.ui.SettingsScreen
 import ru.shift.android_intensive_sample.history.ui.LoanHistoryScreen
+import ru.shift.android_intensive_sample.navigation.NavControllerHolder
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun MainScreen() {
 	val navController = rememberNavController()
+	val globalRouterImpl = koinInject<NavControllerHolder>()
+
 	val selectedTab = rememberSaveable { mutableStateOf(NavigationOption.LOANS) }
 
-	LaunchedEffect(key1 = Unit) {
+	DisposableEffect(key1 = Unit) {
 		navController.addOnDestinationChangedListener { _, destination, _ ->
 			val openedOption = NavigationOption.entries.firstOrNull { destination.hasRoute(it.route) }
 
 			if (openedOption != null) {
 				selectedTab.value = openedOption
 			}
+		}
+
+		globalRouterImpl.setNavController(navController)
+		onDispose {
+			globalRouterImpl.clearNavController()
 		}
 	}
 
