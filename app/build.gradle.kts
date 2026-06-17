@@ -63,6 +63,14 @@ dependencies {
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
 
+	// Работа с сетью
+	implementation(libs.retrofit.core)
+	implementation(libs.retrofit.converter.kotlinxserialization)
+	implementation(libs.okhttp.logginginterceptor)
+
     // Сериализация JSON
     implementation(libs.kotlinx.serialization.json)
+
+	// Асинхронное программирование
+	implementation(libs.kotlinx.coroutines.android)
 }
