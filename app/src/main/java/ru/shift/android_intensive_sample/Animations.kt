@@ -11,6 +11,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.ui.unit.IntOffset
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
+import androidx.navigationevent.NavigationEvent
 
 private const val FADE_DURATION = 200
 private const val SLIDE_DURATION = 300
@@ -28,3 +29,11 @@ val ENTER_TRANSITION: AnimatedContentTransitionScope<Scene<NavKey>>.() -> Conten
 	{ (FADE_IN + SLIDE_IN_RIGHT_TO_LEFT).togetherWith(FADE_OUT + SLIDE_OUT_RIGHT_TO_LEFT ) }
 val EXIT_TRANSITION: AnimatedContentTransitionScope<Scene<NavKey>>.() -> ContentTransform =
 	{ (FADE_IN + SLIDE_IN_LEFT_TO_RIGHT).togetherWith(FADE_OUT + SLIDE_OUT_LEFT_TO_RIGHT) }
+val PREDICTIVE_EXIT_TRANSITION: AnimatedContentTransitionScope<Scene<NavKey>>.(@NavigationEvent.SwipeEdge Int) -> ContentTransform =
+	{ swipeEdge ->
+		if (swipeEdge == NavigationEvent.EDGE_RIGHT) {
+			(FADE_IN + SLIDE_IN_RIGHT_TO_LEFT).togetherWith(FADE_OUT + SLIDE_OUT_RIGHT_TO_LEFT)
+		} else {
+			(FADE_IN + SLIDE_IN_LEFT_TO_RIGHT).togetherWith(FADE_OUT + SLIDE_OUT_LEFT_TO_RIGHT)
+		}
+	}
